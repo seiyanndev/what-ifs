@@ -1,0 +1,512 @@
+{
+  "title": "What if the asteroid missed the dinosaurs?",
+  "voice": "bm_george",
+  "names": [
+    "Mexico"
+  ],
+  "thumbnail": {
+    "left": {
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "creature": {
+        "item": "Dinosaur",
+        "species": "trex",
+        "pose": "scared",
+        "rotation": 0,
+        "position": [
+          -1.25,
+          0,
+          0.4
+        ]
+      }
+    },
+    "right": {
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "creature": {
+        "item": "Dinosaur",
+        "species": "trex",
+        "pose": "happy",
+        "rotation": 0,
+        "position": [
+          -1.25,
+          0,
+          0.4
+        ]
+      }
+    },
+    "text": "Dinosaurs survive?",
+    "badge": "66M YA"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "sunset",
+      "camera": "wide",
+      "move": "push",
+      "narration": "What if the asteroid missed the dinosaurs?",
+      "titleCard": true,
+      "music": "mysterious",
+      "sfx": [
+        {
+          "name": "rumble",
+          "at": 0.2
+        }
+      ],
+      "effects": {
+        "asteroid": {
+          "at": 2.4,
+          "miss": true,
+          "from": [
+            -7,
+            9.5,
+            -9
+          ],
+          "target": [
+            1.5,
+            6.8,
+            -6
+          ],
+          "size": 0.45
+        }
+      },
+      "dressing": [
+        {
+          "item": "Dinosaur",
+          "species": "trex",
+          "at": [
+            -1.1,
+            0,
+            0.7
+          ],
+          "rotation": 15,
+          "anim": [
+            {
+              "pose": "idle"
+            },
+            {
+              "pose": "lookUp",
+              "at": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "set": "GLOBE",
+      "camera": "wide",
+      "move": "push",
+      "music": "epic_tense",
+      "narration": "About 66 million years ago, an asteroid around 10 kilometers wide hit what's now Mexico.",
+      "effects": {
+        "yearStamp": {
+          "text": "66 MILLION",
+          "subtitle": "years ago",
+          "at": 0.3
+        },
+        "asteroid": {
+          "at": 4.4
+        }
+      },
+      "geo": {
+        "view": [
+          -89.5,
+          21.3
+        ],
+        "fills": [
+          {
+            "countries": [
+              "Mexico",
+              "Guatemala",
+              "Belize",
+              "Honduras",
+              "Cuba",
+              "United States of America"
+            ],
+            "color": "#ff7a2a",
+            "from": 4.5,
+            "to": 6.8,
+            "origin": [
+              -89.5,
+              21.3
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "at": [
+              -102,
+              24
+            ],
+            "text": "Mexico",
+            "style": "city",
+            "from": 5.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "mammals-survive",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "sunset",
+      "camera": "medium",
+      "move": "push",
+      "musicDrop": true,
+      "music": "sad_strings",
+      "narration": "Most dinosaurs died out. But small mammals survived, and over millions of years, one group became us.",
+      "effects": {
+        "ashfall": {
+          "from": 0
+        }
+      },
+      "dressing": [
+        {
+          "item": "Rock",
+          "at": [
+            0.55,
+            0,
+            0.35
+          ],
+          "scale": 2.2
+        },
+        {
+          "item": "Mammal",
+          "at": [
+            -0.25,
+            0,
+            0.75
+          ],
+          "scale": 2.6,
+          "rotation": 15,
+          "anim": [
+            {
+              "pose": "hide"
+            },
+            {
+              "pose": "worried",
+              "at": 2.6
+            },
+            {
+              "pose": "sniff",
+              "at": 5.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "set": "GLOBE",
+      "camera": "wide",
+      "move": "orbitRight",
+      "narration": "But what if it flew *right* past?",
+      "effects": {
+        "asteroid": {
+          "at": 1.0,
+          "miss": "whatif"
+        },
+        "timelineSplit": {
+          "takeoverAt": 1.7
+        }
+      },
+      "geo": {
+        "view": [
+          -89.5,
+          21.3
+        ]
+      }
+    },
+    {
+      "id": "dinos-rule",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "camera": "wide",
+      "move": "push",
+      "music": "triumphant",
+      "narration": "Dinosaurs keep ruling the planet. Mammals probably stay small, hiding in the shadows.",
+      "sfx": [
+        {
+          "name": "roar",
+          "at": 1.4
+        }
+      ],
+      "dressing": [
+        {
+          "item": "Dinosaur",
+          "species": "trex",
+          "at": [
+            -2.3,
+            0,
+            1.0
+          ],
+          "rotation": 0,
+          "anim": [
+            {
+              "pose": "walk"
+            },
+            {
+              "pose": "roar",
+              "at": 1.3
+            },
+            {
+              "pose": "happy",
+              "at": 2.6
+            }
+          ]
+        },
+        {
+          "item": "Dinosaur",
+          "species": "raptor",
+          "at": [
+            1.9,
+            0,
+            0.4
+          ],
+          "rotation": 200,
+          "scale": 1.2,
+          "anim": [
+            {
+              "pose": "idle"
+            },
+            {
+              "pose": "happy",
+              "at": 2.0
+            }
+          ]
+        },
+        {
+          "item": "Mammal",
+          "at": [
+            2.7,
+            0,
+            1.9
+          ],
+          "scale": 1.3,
+          "rotation": -25,
+          "anim": [
+            {
+              "pose": "hide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart-raptor",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "camera": "medium",
+      "move": "push",
+      "music": "mysterious",
+      "narration": "Some scientists have speculated about dinosaurs that kept evolving bigger brains, but nobody really knows.",
+      "dressing": [
+        {
+          "item": "Dinosaur",
+          "species": "raptor",
+          "at": [
+            -0.75,
+            0,
+            0.55
+          ],
+          "rotation": 15,
+          "scale": 1.5,
+          "anim": [
+            {
+              "pose": "useStick"
+            },
+            {
+              "pose": "stare",
+              "at": 4.0
+            }
+          ]
+        },
+        {
+          "item": "Rock",
+          "at": [
+            0.55,
+            0,
+            0.9
+          ],
+          "scale": 1.0
+        }
+      ]
+    },
+    {
+      "id": "no-humans",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "camera": "close",
+      "move": "push",
+      "narration": "Humans might never exist at all.",
+      "dressing": [
+        {
+          "item": "Mammal",
+          "at": [
+            0,
+            0,
+            0.55
+          ],
+          "scale": 4.2,
+          "anim": [
+            {
+              "pose": "idle"
+            },
+            {
+              "pose": "worried",
+              "at": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dino-world",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "sunset",
+      "camera": "wide",
+      "move": "push",
+      "transition": "ripple",
+      "music": "epic_tense",
+      "narration": "No cities. No history. Just dinosaurs, for 66 million more years.",
+      "sfx": [
+        {
+          "name": "roar",
+          "at": 3.1
+        }
+      ],
+      "dressing": [
+        {
+          "item": "RockSpire",
+          "at": [
+            -3.0,
+            0,
+            -1.6
+          ],
+          "h": 3.4,
+          "seed": "s1"
+        },
+        {
+          "item": "RockSpire",
+          "at": [
+            -2.0,
+            0,
+            -2.7
+          ],
+          "h": 4.6,
+          "seed": "s2"
+        },
+        {
+          "item": "RockSpire",
+          "at": [
+            0.9,
+            0,
+            -3.1
+          ],
+          "h": 5.4,
+          "seed": "s3"
+        },
+        {
+          "item": "RockSpire",
+          "at": [
+            2.2,
+            0,
+            -2.4
+          ],
+          "h": 4.0,
+          "seed": "s4"
+        },
+        {
+          "item": "RockSpire",
+          "at": [
+            3.1,
+            0,
+            -1.3
+          ],
+          "h": 3.0,
+          "seed": "s5"
+        },
+        {
+          "item": "Dinosaur",
+          "species": "trex",
+          "at": [
+            -1.3,
+            0,
+            0.9
+          ],
+          "rotation": 10,
+          "anim": [
+            {
+              "pose": "idle"
+            },
+            {
+              "pose": "roar",
+              "at": 3.0
+            }
+          ]
+        },
+        {
+          "item": "Dinosaur",
+          "species": "raptor",
+          "at": [
+            1.6,
+            0,
+            1.3
+          ],
+          "rotation": 170,
+          "scale": 1.15,
+          "anim": [
+            {
+              "pose": "idle"
+            },
+            {
+              "pose": "lookUp",
+              "at": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "set": "JUNGLE_PREHISTORIC",
+      "timeOfDay": "day",
+      "camera": "close",
+      "move": "push",
+      "narration": "Would you want to live alongside dinosaurs? Comment below.",
+      "tail": 1.8,
+      "sfx": [
+        {
+          "name": "roar",
+          "at": 0.3
+        },
+        {
+          "name": "hit",
+          "at": 4.6
+        }
+      ],
+      "dressing": [
+        {
+          "item": "Dinosaur",
+          "species": "trex",
+          "at": [
+            -1.35,
+            0,
+            -0.1
+          ],
+          "rotation": 0,
+          "anim": [
+            {
+              "pose": "roar"
+            },
+            {
+              "pose": "stare",
+              "at": 1.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

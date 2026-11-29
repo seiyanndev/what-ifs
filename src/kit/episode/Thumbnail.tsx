@@ -3,10 +3,13 @@ import { Performer } from "../actions";
 import type { ActionName } from "../actions";
 import type { ExpressionName, PresetId } from "../characters";
 import { FONT_DISPLAY, FONT_STAMP, type TimeOfDay } from "../look";
+import { Dinosaur, Mammal, type CreaturePose, type DinoSpecies } from "../creatures";
 import { SetScene, SETS, type SetName } from "../sets";
 
 export type ThumbSide = {
-  preset: PresetId;
+  preset?: PresetId;
+  /** Show a creature instead of a person: { "item": "Dinosaur", "species": "trex", "pose": "roar" }. */
+  creature?: { item: "Dinosaur" | "Mammal"; species?: DinoSpecies; pose?: CreaturePose; rotation?: number; scale?: number; position?: [number, number, number] };
   set?: SetName;
   expression?: ExpressionName;
   /** Action held at its peak for the pose (e.g. sword_raise, cheer, point). */
@@ -43,6 +46,14 @@ const Half: React.FC<{ side: ThumbSide; whatIf: number; shift: number }> = ({ si
         move="static"
         duration={60}
       >
+        {side.creature ? (
+          side.creature.item === "Mammal" ? (
+            <Mammal position={side.creature.position ?? [pos[0], pos[1] + 0.9, pos[2] + 0.6]} scale={side.creature.scale ?? 3.2} rotation={((side.creature.rotation ?? 0) * Math.PI) / 180} pose={side.creature.pose} t={1} seed={`thumb-m-${whatIf}`} />
+          ) : (
+            <Dinosaur species={side.creature.species} position={side.creature.position ?? [pos[0] - 0.5, pos[1], pos[2] - 0.6]} scale={side.creature.scale ?? 1} rotation={((side.creature.rotation ?? 0) * Math.PI) / 180} pose={side.creature.pose} t={1} seed={`thumb-d-${whatIf}`} />
+          )
+        ) : null}
+        {side.preset ? (
         <Performer
           preset={side.preset}
           id={`thumb-${side.preset}-${whatIf}`}
@@ -51,6 +62,7 @@ const Half: React.FC<{ side: ThumbSide; whatIf: number; shift: number }> = ({ si
           cues={[{ action: side.action ?? "idle", at: 0, expression: side.expression }]}
           face={{ blink: false }}
         />
+        ) : null}
       </SetScene>
     </AbsoluteFill>
   );

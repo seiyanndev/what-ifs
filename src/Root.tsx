@@ -8,6 +8,7 @@ import { GlobeDemo } from "./compositions/GlobeDemo";
 import { SetPreview } from "./compositions/SetSheets";
 import { ActionsGrid, Showreel } from "./compositions/ActionSheets";
 import { CastSheet, CrowdDemo } from "./compositions/CastSheets";
+import { CreatureSheet } from "./compositions/CreatureSheet";
 import { CostumesSheet, CostumeTurntable, HeadgearSheet, PropsSheet } from "./compositions/CostumeSheets";
 import { ExpressionsSheet, FacePartsSheet, FaceTalkTest } from "./compositions/FaceSheets";
 import { LookTest } from "./compositions/LookTest";
@@ -51,6 +52,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Costumes" component={CostumesSheet} width={2400} height={1500} />
       <Still id="Props" component={PropsSheet} width={2400} height={1000} />
       <Still id="Cast" component={CastSheet} width={2400} height={1700} />
+      <Still id="Creatures" component={CreatureSheet} width={2000} height={2000} />
       <Composition id="CrowdDemo" component={CrowdDemo} durationInFrames={5 * VIDEO.fps} {...VIDEO} />
       <Composition id="ActionsGrid" component={ActionsGrid} durationInFrames={4 * VIDEO.fps} fps={30} width={1920} height={1080} />
       {/* The daily engine: props come from episodes/<name>/timeline.json (npm run episode) */}

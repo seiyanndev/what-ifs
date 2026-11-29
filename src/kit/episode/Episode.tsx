@@ -193,8 +193,8 @@ const EpisodeBody: React.FC<EpisodeProps> = (props) => {
     if (s.set === "TROPICAL_VILLAGE") sfx.push({ at: s.from, name: "waves", duration: s.durationInFrames, volume: 0.14 });
     if (fx.asteroid)
       sfx.push({
-        at: s.from + Math.round((fx.asteroid.at ?? 1.6) * fps),
-        name: "impact",
+        at: s.from + Math.round((fx.asteroid.at ?? 1.6) * fps) - (fx.asteroid.miss === true ? 12 : 0),
+        name: fx.asteroid.miss === true ? "whoosh" : "impact",
       });
     if (fx.fire)
       sfx.push({ at: s.from, name: "crackle", duration: s.durationInFrames });

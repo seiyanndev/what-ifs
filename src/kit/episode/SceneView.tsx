@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoC
 import { Performer, type Cue } from "../actions";
 import { captionsToWords, TitleCard } from "../captions";
 import { BODY_TYPES, HAIR_COLORS, PRESETS, PresetCharacter, talkFromWords } from "../characters";
-import { Asteroid, Burst, Crowd, FallingScrolls, FlyingBooks, Fire, ImpactFlash, PlagueFog, PlagueTint, Shake, ShipFleet, STAMP_IMPACT, YearStamp } from "../effects";
+import { Ashfall, AshTint, Asteroid, Burst, Crowd, FallingScrolls, FlyingBooks, Fire, ImpactFlash, PlagueFog, PlagueTint, Shake, ShipFleet, STAMP_IMPACT, YearStamp } from "../effects";
 import { STONE, StoneContext, ToonMaterial } from "../look";
 import { boundsAround, DRESSING_ITEMS, mixView, SETS, SetScene, type GeoBounds, type LonLat } from "../sets";
 import type { CharacterSpec, ResolvedScene } from "./spec";
@@ -138,9 +138,14 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
   const fogFrom = typeof fogSpec === "object" ? Math.round((fogSpec.from ?? 0) * fps) : -1;
   const fogAmt = !fogSpec ? 0 : fogFrom >= 0 ? interpolate(frame, [fogFrom, fogFrom + 55], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) }) : 1;
   const impact = fx.asteroid ? Math.round((fx.asteroid.at ?? 1.6) * fps) : -1;
+  const ast = fx.asteroid;
+  const miss = !!ast && (ast.miss === true || (ast.miss === "whatif" && side === "whatif"));
+  const onGlobe = scene.set === "GLOBE";
+  const ashFrom = fx.ashfall ? Math.round((fx.ashfall.from ?? 0) * fps) : -1;
+  const ash = fx.ashfall ? interpolate(frame, [ashFrom, ashFrom + 75], [0, fx.ashfall.amount ?? 1], { ...clamp, easing: Easing.inOut(Easing.quad) }) : 0;
 
   return (
-    <Shake impacts={impact >= 0 ? [impact] : []} strength={1.3}>
+    <Shake impacts={impact >= 0 && !miss ? [impact] : []} strength={1.3}>
       <SetScene
         set={scene.set}
         era={scene.era}
@@ -151,7 +156,14 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
         duration={dur}
         globe={globe}
         map={map}
-        overlay={fogAmt > 0 ? <PlagueTint amount={fogAmt} /> : undefined}
+        overlay={
+          fogAmt > 0 || ash > 0 ? (
+            <>
+              {fogAmt > 0 ? <PlagueTint amount={fogAmt} /> : null}
+              {ash > 0 ? <AshTint amount={ash} /> : null}
+            </>
+          ) : undefined
+        }
         ships={scene.ships}
       >
         {chars.map((c, i) => (
@@ -168,8 +180,25 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
           const vf = d.vanishAt !== undefined ? Math.round(d.vanishAt * fps) : -1;
           const gone = vf >= 0 ? interpolate(frame, [vf, vf + 12], [0, 1], { ...clamp, easing: Easing.in(Easing.back(1.8)) }) : 0;
           if (gone >= 1 && frame > vf + 40) return null;
+          // creature pose timeline
+          let anim: Record<string, unknown> = {};
+          if (d.anim?.length) {
+            const tNow = frame / fps;
+            const cues = [...d.anim].map((c) => ({ ...c, at: c.at ?? 0 })).sort((a, b) => a.at - b.at);
+            let k = 0;
+            for (let j = 0; j < cues.length; j++) if (cues[j].at <= tNow) k = j;
+            const cur = cues[k];
+            const prev = k > 0 ? cues[k - 1] : undefined;
+            let walkT = 0;
+            for (let j = 0; j < cues.length; j++) {
+              if (cues[j].pose !== "walk" || cues[j].at > tNow) continue;
+              const end = j + 1 < cues.length ? Math.min(cues[j + 1].at, tNow) : tNow;
+              walkT += Math.max(0, end - cues[j].at);
+            }
+            anim = { pose: cur.pose, prevPose: prev?.pose, mix: prev ? Math.min(1, (tNow - cur.at) / 0.3) : 1, t: tNow - cur.at, walkT, species: d.species, seed: d.seed ?? `cr-${scene.index}-${i}` };
+          } else if (d.species) anim = { species: d.species, seed: d.seed ?? `cr-${scene.index}-${i}` };
           const shutters = d.closeAt !== undefined ? interpolate(frame, [d.closeAt * fps, d.closeAt * fps + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) }) : undefined;
-          const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} />;
+          const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} {...anim} />;
           if (vf < 0) return <group key={`dr${i}`}>{item}</group>;
           return (
             <group key={`dr${i}`}>
@@ -187,7 +216,19 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
         {fx.shipFleet ? <ShipFleet count={fx.shipFleet.count ?? 7} formation={fx.shipFleet.formation ?? "v"} heading={fx.shipFleet.heading ?? 90} position={fx.shipFleet.position ?? [-3.8, 0.06, -2.1]} speed={fx.shipFleet.speed ?? 1.2} scale={fx.shipFleet.scale ?? 1} spacing={1.25} /> : null}
         {fx.flyingBooks ? <FlyingBooks position={fx.flyingBooks.position} at={Math.round((fx.flyingBooks.at ?? 0.5) * fps)} count={fx.flyingBooks.count ?? 12} seed={`books-${scene.index}`} /> : null}
         {fx.fallingScrolls ? <FallingScrolls position={[0, 0, -0.5]} area={[7, 4]} top={6} /> : null}
-        {fx.asteroid ? <Asteroid impactAt={impact} start={Math.max(0, impact - 44)} from={[-5.5, 10.5, -7]} to={fx.asteroid.target ?? [1.6, 0, -2.2]} /> : null}
+        {ast ? (
+          <Asteroid
+            impactAt={impact}
+            start={Math.max(0, impact - (onGlobe ? 40 : 44))}
+            from={ast.from ?? (onGlobe ? (miss ? [0.35, 3.9, 3.0] : [-4.6, 5.2, 4.8]) : [-5.5, 10.5, -7])}
+            to={ast.target ?? (onGlobe ? (miss ? [0.85, 0.75, 2.3] : [0, 0.05, 1.62]) : [1.6, 0, -2.2])}
+            size={ast.size ?? (onGlobe ? 0.2 : 0.9)}
+            blast={onGlobe ? 0.3 : 1}
+            miss={miss}
+            seed={`ast-${scene.index}-${side}`}
+          />
+        ) : null}
+        {ash > 0 ? <Ashfall amount={ash} seed={`ash-${scene.index}`} /> : null}
         {fx.crowd
           ? (fx.crowd.flanks ? [-1, 1] : [0]).map((side) => {
               const cr = fx.crowd!;
@@ -211,7 +252,7 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
             })
           : null}
       </SetScene>
-      {impact >= 0 ? <ImpactFlash at={impact} /> : null}
+      {impact >= 0 && !miss ? <ImpactFlash at={impact} /> : null}
     </Shake>
   );
 };

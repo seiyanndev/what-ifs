@@ -247,10 +247,11 @@ export const FallingScrolls: React.FC<{ count?: number; area?: [number, number];
 // ---------------------------------------------------------------------------
 // ASTEROID with impact (+ ImpactFlash overlay)
 // ---------------------------------------------------------------------------
-export const Asteroid: React.FC<{ from?: V3; to?: V3; start?: number; impactAt: number; size?: number; seed?: string }> = ({ from = [-9, 14, -12], to = [0, 0, -1], start = 0, impactAt, size = 0.9, seed = "rock" }) => {
+/** `miss`: the rock streaks past `to` and keeps going (no impact) — the "it flew right past" timeline. `scale` sizes the blast too. */
+export const Asteroid: React.FC<{ from?: V3; to?: V3; start?: number; impactAt: number; size?: number; seed?: string; miss?: boolean; blast?: number }> = ({ from = [-9, 14, -12], to = [0, 0, -1], start = 0, impactAt, size = 0.9, seed = "rock", miss = false, blast = 1 }) => {
   const frame = useCurrentFrame();
-  const t = interpolate(frame, [start, impactAt], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const tt = t * t; // accelerating
+  const t = interpolate(frame, [start, impactAt], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: miss ? "extend" : "clamp" });
+  const tt = miss ? (t < 1 ? t * t : 1 + 2 * (t - 1)) : t * t; // accelerating, then (miss) keeps its speed
   const a = new THREE.Vector3(...from);
   const b = new THREE.Vector3(...to);
   const pos = a.clone().lerp(b, tt);
@@ -259,7 +260,7 @@ export const Asteroid: React.FC<{ from?: V3; to?: V3; start?: number; impactAt: 
   const after = frame - impactAt;
   return (
     <group>
-      {frame >= start && frame < impactAt ? (
+      {frame >= start && (frame < impactAt || (miss && tt < 4)) ? (
         <group position={pos}>
           <mesh rotation={[frame * 0.15, frame * 0.1, 0]} scale={size} castShadow>
             <dodecahedronGeometry args={[1, 1]} />
@@ -279,23 +280,23 @@ export const Asteroid: React.FC<{ from?: V3; to?: V3; start?: number; impactAt: 
           </group>
         </group>
       ) : null}
-      {after >= 0 && after < 40 ? (
+      {!miss && after >= 0 && after < 40 ? (
         <group position={to}>
           {/* shockwave ring */}
-          <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={0.5 + after * 0.3}>
+          <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={(0.5 + after * 0.3) * blast}>
             <ringGeometry args={[0.85, 1, 48]} />
             <meshBasicMaterial color="#fff4d6" transparent opacity={Math.max(0, 1 - after / 30)} />
           </mesh>
           {/* fireball */}
-          <mesh position={[0, 0.4, 0]} scale={size * (1 + after * 0.12) * Math.max(0, 1 - after / 24)}>
+          <mesh position={[0, 0.4 * blast, 0]} scale={size * (1 + after * 0.12) * Math.max(0, 1 - after / 24)}>
             <sphereGeometry args={[1.4, 20, 14]} />
             <ToonMaterial color="#ffb03a" emissive="#ff7a1a" emissiveIntensity={1} rim={0} />
           </mesh>
-          <pointLight position={[0, 1, 0]} intensity={Math.max(0, 30 * (1 - after / 20))} distance={14} color="#ffb05a" />
+          <pointLight position={[0, 1 * blast, 0]} intensity={Math.max(0, 30 * blast * blast * (1 - after / 20))} distance={14 * blast} color="#ffb05a" />
         </group>
       ) : null}
-      <Burst position={to} at={impactAt} kind="dust" count={30} power={1.5} seed={`${seed}-dust`} color="#c9a982" />
-      <Burst position={to} at={impactAt} kind="sparks" count={36} power={1.3} seed={`${seed}-sparks`} />
+      {miss ? null : <Burst position={to} at={impactAt} kind="dust" count={30} power={1.5 * blast} seed={`${seed}-dust`} color="#c9a982" />}
+      {miss ? null : <Burst position={to} at={impactAt} kind="sparks" count={36} power={1.3 * blast} seed={`${seed}-sparks`} />}
     </group>
   );
 };
@@ -358,3 +359,37 @@ export const FlyingBooks: React.FC<{ position?: V3; at: number; count?: number; 
     </group>
   );
 };
+
+// ---------------------------------------------------------------------------
+// ASHFALL: grey ash drifting down + a darkening, dusty sky (the "impact winter").
+// ---------------------------------------------------------------------------
+export const Ashfall: React.FC<{ amount?: number; area?: [number, number]; count?: number; seed?: string }> = ({ amount = 1, area = [10, 8], count = 90, seed = "ash" }) => {
+  const frame = useCurrentFrame();
+  if (amount <= 0.001) return null;
+  return (
+    <group>
+      {Array.from({ length: Math.round(count * Math.min(1, amount * 1.3)) }, (_, i) => {
+        const r = (k: string) => random(`${seed}-${k}${i}`);
+        const fall = 0.6 + r("v") * 0.6;
+        const y = 6 - ((frame / 30) * fall + r("y") * 6) % 6;
+        const x = (r("x") - 0.5) * area[0] + Math.sin(frame / 40 + i) * 0.3;
+        const z = (r("z") - 0.5) * area[1];
+        return (
+          <mesh key={i} position={[x, y, z]} rotation={[frame * 0.03 + i, frame * 0.02, 0]} scale={0.035 + r("s") * 0.04}>
+            <planeGeometry args={[1, 1]} />
+            <meshBasicMaterial color={i % 3 ? "#8a8590" : "#c9c4cc"} side={THREE.DoubleSide} transparent opacity={0.85 * Math.min(1, amount)} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Dusty, darkening sky overlay that pairs with Ashfall (2D). */
+export const AshTint: React.FC<{ amount?: number }> = ({ amount = 1 }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #2a2030 0%, #4a3a40 45%, transparent 75%)", opacity: 0.75 * amount, mixBlendMode: "multiply" }} />
+    <AbsoluteFill style={{ backgroundColor: "#8a7a6a", opacity: 0.18 * amount, mixBlendMode: "color" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 55%, transparent 35%, #1a1020 120%)", opacity: 0.6 * amount }} />
+  </AbsoluteFill>
+);

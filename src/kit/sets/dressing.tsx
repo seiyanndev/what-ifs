@@ -3,6 +3,7 @@ import { random, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { Flame, Part, Prop, Sphere } from "../characters/Costume";
 import { extruded, lathe, roundedBox, ToonMaterial } from "../look";
+import { Dinosaur, Mammal } from "../creatures";
 import { useSet } from "./context";
 
 // Reusable diorama dressing. Origins sit on the ground (y = 0). Colours come from the set's era palette
@@ -125,39 +126,10 @@ export const Volcano: React.FC<At> = (p) => {
 };
 
 /** Cute toy sauropod. */
-export const Dino: React.FC<At & { color?: string }> = ({ color = "#7fb069", ...p }) => {
-  const frame = useCurrentFrame();
-  const nod = Math.sin(frame / 18) * 0.08;
-  return (
-    <G {...p}>
-      <Part geo={Sphere(24)} position={[0, 0.85, 0]} scale={[1.05, 0.7, 0.62]} color={color} ink="character" />
-      {[
-        [0.55, 0.32],
-        [-0.55, 0.32],
-        [0.55, -0.32],
-        [-0.55, -0.32],
-      ].map(([x, z], i) => (
-        <Part key={i} geo={<cylinderGeometry args={[0.17, 0.2, 0.55, 12]} />} position={[x, 0.28, z]} color={color} ink="character" />
-      ))}
-      <group position={[0.8, 1.15, 0]} rotation={[0, 0, -0.75 + nod]}>
-        <Part geo={<capsuleGeometry args={[0.17, 0.95, 6, 12]} />} position={[0, 0.55, 0]} color={color} ink="character" />
-        <group position={[0, 1.12, 0]} rotation={[0, 0, 0.9]}>
-          <Part geo={Sphere(18)} scale={[0.34, 0.24, 0.26]} position={[0.1, 0, 0]} color={color} ink="character" />
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[0.22, 0.07, s * 0.17]}>
-              <sphereGeometry args={[0.045, 10, 8]} />
-              <meshBasicMaterial color="#1d1420" />
-            </mesh>
-          ))}
-        </group>
-      </group>
-      <Part geo={<coneGeometry args={[0.28, 1.4, 14]} />} position={[-1.15, 0.75, 0]} rotation={[0, 0, 1.25]} color={color} ink="character" />
-      {[0, 1, 2].map((k) => (
-        <Part key={k} geo={<coneGeometry args={[0.09, 0.2, 8]} />} position={[0.3 - k * 0.32, 1.33 - Math.abs(k - 1) * 0.04, 0]} color="#e8a03a" ink={false} />
-      ))}
-    </G>
-  );
-};
+/** Back-compat: the set-dressing dinosaur is now the animated toy sauropod (see creatures/). */
+export const Dino: React.FC<At & { color?: string }> = ({ color, position, rotation = 0, scale = 1 }) => (
+  <Dinosaur species="sauropod" position={position} rotation={rotation} scale={scale * 0.85} color={color === "#7fb069" ? undefined : color} seed={`dino-${position?.join(",")}`} />
+);
 
 // ---------------------------------------------------------------------------
 // Architecture
@@ -913,6 +885,29 @@ export const IronGate: React.FC<At & { w?: number; h?: number }> = ({ w = 2.4, h
   );
 };
 
+/** Tall weathered stone pillar with moss on top (`h` units tall). A row of them reads like a skyline of ruins. */
+export const RockSpire: React.FC<At & { h?: number; seed?: string; color?: string }> = ({ h = 3, seed = "sp", color = "#9a919c", ...p }) => {
+  const { pal } = useSet();
+  // one weathered column: a 7-sided lathe with seeded bulges, a few loose boulders at the foot, moss on top
+  const prof: [number, number][] = [[0.62, 0], [0.58, 0.04]];
+  const steps = 7;
+  for (let k = 1; k <= steps; k++) {
+    const u = k / steps;
+    prof.push([Math.max(0.12, (0.58 - u * 0.3) * (0.92 + random(`${seed}-r${k}`) * 0.16)), u]);
+  }
+  const top = prof[prof.length - 1][0];
+  prof.push([top * 0.7, 1.03], [top * 0.35, 1.055], [0, 1.065]);
+  return (
+    <G {...p}>
+      <Part geometry={lathe(`spire-${seed}`, prof, 7)} scale={[1, h, 1]} rotation={[0, random(`${seed}-rot`) * 3, 0]} color={color} ink="set" />
+      {[0, 1, 2].map((k) => (
+        <Part key={k} geo={<dodecahedronGeometry args={[0.2 + random(`${seed}-b${k}`) * 0.12, 0]} />} position={[Math.cos(k * 2.1) * 0.62, 0.12, Math.sin(k * 2.1) * 0.62]} rotation={[k, k * 2, 0]} color={pal.stone[1]} ink={false} />
+      ))}
+      <Part geo={<coneGeometry args={[0.035, 0.7, 6]} />} position={[0.2, h - 0.4, 0.12]} rotation={[0.25, 0, -0.15]} color={pal.foliage[1]} ink={false} />
+    </G>
+  );
+};
+
 /** Name → component registry so episodes can place any dressing item by name ("dressing" in scenes.json). */
 export const DRESSING_ITEMS = {
   Column,
@@ -953,6 +948,9 @@ export const DRESSING_ITEMS = {
   Sign,
   Aeolipile,
   Factory,
+  RockSpire,
+  Dinosaur,
+  Mammal,
   PrintingPress,
   IronGate,
   Pagoda,

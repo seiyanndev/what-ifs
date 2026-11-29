@@ -1,0 +1,702 @@
+[
+ {
+  "text": "What",
+  "startMs": 66,
+  "endMs": 325,
+  "timestampMs": 196,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 325,
+  "endMs": 415,
+  "timestampMs": 370,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 415,
+  "endMs": 632,
+  "timestampMs": 511,
+  "confidence": null
+ },
+ {
+  "text": " asteroid",
+  "startMs": 632,
+  "endMs": 1126,
+  "timestampMs": 879,
+  "confidence": null
+ },
+ {
+  "text": " missed",
+  "startMs": 1126,
+  "endMs": 1530,
+  "timestampMs": 1328,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 1530,
+  "endMs": 1733,
+  "timestampMs": 1632,
+  "confidence": null
+ },
+ {
+  "text": " dinosaurs?",
+  "startMs": 1733,
+  "endMs": 2461,
+  "timestampMs": 2097,
+  "confidence": null
+ },
+ {
+  "text": " About",
+  "startMs": 3261,
+  "endMs": 3676,
+  "timestampMs": 3469,
+  "confidence": null
+ },
+ {
+  "text": " 66",
+  "startMs": 3676,
+  "endMs": 4190,
+  "timestampMs": 3933,
+  "confidence": null
+ },
+ {
+  "text": " million",
+  "startMs": 4190,
+  "endMs": 4759,
+  "timestampMs": 4475,
+  "confidence": null
+ },
+ {
+  "text": " years",
+  "startMs": 4759,
+  "endMs": 5165,
+  "timestampMs": 4962,
+  "confidence": null
+ },
+ {
+  "text": " ago,",
+  "startMs": 5165,
+  "endMs": 5562,
+  "timestampMs": 5364,
+  "confidence": null
+ },
+ {
+  "text": " an",
+  "startMs": 5562,
+  "endMs": 5679,
+  "timestampMs": 5621,
+  "confidence": null
+ },
+ {
+  "text": " asteroid",
+  "startMs": 5679,
+  "endMs": 6185,
+  "timestampMs": 5932,
+  "confidence": null
+ },
+ {
+  "text": " around",
+  "startMs": 6185,
+  "endMs": 6455,
+  "timestampMs": 6320,
+  "confidence": null
+ },
+ {
+  "text": " 10",
+  "startMs": 6455,
+  "endMs": 6753,
+  "timestampMs": 6604,
+  "confidence": null
+ },
+ {
+  "text": " kilometers",
+  "startMs": 6753,
+  "endMs": 7250,
+  "timestampMs": 7002,
+  "confidence": null
+ },
+ {
+  "text": " wide",
+  "startMs": 7250,
+  "endMs": 7574,
+  "timestampMs": 7412,
+  "confidence": null
+ },
+ {
+  "text": " hit",
+  "startMs": 7574,
+  "endMs": 8161,
+  "timestampMs": 7868,
+  "confidence": null
+ },
+ {
+  "text": " what's",
+  "startMs": 8161,
+  "endMs": 8648,
+  "timestampMs": 8405,
+  "confidence": null
+ },
+ {
+  "text": " now",
+  "startMs": 8648,
+  "endMs": 8910,
+  "timestampMs": 8779,
+  "confidence": null
+ },
+ {
+  "text": " Mexico.",
+  "startMs": 8910,
+  "endMs": 9722,
+  "timestampMs": 9316,
+  "confidence": null
+ },
+ {
+  "text": " Most",
+  "startMs": 10522,
+  "endMs": 10857,
+  "timestampMs": 10690,
+  "confidence": null
+ },
+ {
+  "text": " dinosaurs",
+  "startMs": 10857,
+  "endMs": 11591,
+  "timestampMs": 11224,
+  "confidence": null
+ },
+ {
+  "text": " died",
+  "startMs": 11591,
+  "endMs": 11910,
+  "timestampMs": 11751,
+  "confidence": null
+ },
+ {
+  "text": " out.",
+  "startMs": 11910,
+  "endMs": 12440,
+  "timestampMs": 12175,
+  "confidence": null
+ },
+ {
+  "text": " But",
+  "startMs": 12800,
+  "endMs": 12918,
+  "timestampMs": 12859,
+  "confidence": null
+ },
+ {
+  "text": " small",
+  "startMs": 12918,
+  "endMs": 13282,
+  "timestampMs": 13100,
+  "confidence": null
+ },
+ {
+  "text": " mammals",
+  "startMs": 13282,
+  "endMs": 13801,
+  "timestampMs": 13542,
+  "confidence": null
+ },
+ {
+  "text": " survived,",
+  "startMs": 13801,
+  "endMs": 14520,
+  "timestampMs": 14161,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 14520,
+  "endMs": 14611,
+  "timestampMs": 14566,
+  "confidence": null
+ },
+ {
+  "text": " over",
+  "startMs": 14611,
+  "endMs": 14875,
+  "timestampMs": 14743,
+  "confidence": null
+ },
+ {
+  "text": " millions",
+  "startMs": 14875,
+  "endMs": 15411,
+  "timestampMs": 15143,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 15411,
+  "endMs": 15539,
+  "timestampMs": 15475,
+  "confidence": null
+ },
+ {
+  "text": " years,",
+  "startMs": 15539,
+  "endMs": 15994,
+  "timestampMs": 15767,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 15994,
+  "endMs": 16085,
+  "timestampMs": 16040,
+  "confidence": null
+ },
+ {
+  "text": " group",
+  "startMs": 16085,
+  "endMs": 16385,
+  "timestampMs": 16235,
+  "confidence": null
+ },
+ {
+  "text": " became",
+  "startMs": 16385,
+  "endMs": 17204,
+  "timestampMs": 16795,
+  "confidence": null
+ },
+ {
+  "text": " us.",
+  "startMs": 17204,
+  "endMs": 17595,
+  "timestampMs": 17400,
+  "confidence": null
+ },
+ {
+  "text": " But",
+  "startMs": 18395,
+  "endMs": 18600,
+  "timestampMs": 18498,
+  "confidence": null
+ },
+ {
+  "text": " what",
+  "startMs": 18600,
+  "endMs": 18939,
+  "timestampMs": 18770,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 18939,
+  "endMs": 19029,
+  "timestampMs": 18984,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 19029,
+  "endMs": 19143,
+  "timestampMs": 19076,
+  "confidence": null
+ },
+ {
+  "text": " flew",
+  "startMs": 19143,
+  "endMs": 19418,
+  "timestampMs": 19281,
+  "confidence": null
+ },
+ {
+  "text": " *right*",
+  "startMs": 19418,
+  "endMs": 19757,
+  "timestampMs": 19588,
+  "confidence": null
+ },
+ {
+  "text": " past?",
+  "startMs": 19757,
+  "endMs": 20258,
+  "timestampMs": 20008,
+  "confidence": null
+ },
+ {
+  "text": " Dinosaurs",
+  "startMs": 21058,
+  "endMs": 21908,
+  "timestampMs": 21483,
+  "confidence": null
+ },
+ {
+  "text": " keep",
+  "startMs": 21908,
+  "endMs": 22107,
+  "timestampMs": 22008,
+  "confidence": null
+ },
+ {
+  "text": " ruling",
+  "startMs": 22107,
+  "endMs": 22635,
+  "timestampMs": 22371,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 22635,
+  "endMs": 22909,
+  "timestampMs": 22772,
+  "confidence": null
+ },
+ {
+  "text": " planet.",
+  "startMs": 22909,
+  "endMs": 23322,
+  "timestampMs": 23116,
+  "confidence": null
+ },
+ {
+  "text": " Mammals",
+  "startMs": 23682,
+  "endMs": 24030,
+  "timestampMs": 23856,
+  "confidence": null
+ },
+ {
+  "text": " probably",
+  "startMs": 24030,
+  "endMs": 24634,
+  "timestampMs": 24332,
+  "confidence": null
+ },
+ {
+  "text": " stay",
+  "startMs": 24634,
+  "endMs": 24935,
+  "timestampMs": 24785,
+  "confidence": null
+ },
+ {
+  "text": " small,",
+  "startMs": 24935,
+  "endMs": 25493,
+  "timestampMs": 25214,
+  "confidence": null
+ },
+ {
+  "text": " hiding",
+  "startMs": 25493,
+  "endMs": 25887,
+  "timestampMs": 25690,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 25887,
+  "endMs": 26024,
+  "timestampMs": 25956,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 26024,
+  "endMs": 26234,
+  "timestampMs": 26129,
+  "confidence": null
+ },
+ {
+  "text": " shadows.",
+  "startMs": 26234,
+  "endMs": 26975,
+  "timestampMs": 26605,
+  "confidence": null
+ },
+ {
+  "text": " Some",
+  "startMs": 27775,
+  "endMs": 28231,
+  "timestampMs": 28003,
+  "confidence": null
+ },
+ {
+  "text": " scientists",
+  "startMs": 28231,
+  "endMs": 28769,
+  "timestampMs": 28500,
+  "confidence": null
+ },
+ {
+  "text": " have",
+  "startMs": 28769,
+  "endMs": 29052,
+  "timestampMs": 28911,
+  "confidence": null
+ },
+ {
+  "text": " speculated",
+  "startMs": 29052,
+  "endMs": 29781,
+  "timestampMs": 29417,
+  "confidence": null
+ },
+ {
+  "text": " about",
+  "startMs": 29781,
+  "endMs": 30209,
+  "timestampMs": 29995,
+  "confidence": null
+ },
+ {
+  "text": " dinosaurs",
+  "startMs": 30209,
+  "endMs": 31030,
+  "timestampMs": 30620,
+  "confidence": null
+ },
+ {
+  "text": " that",
+  "startMs": 31030,
+  "endMs": 31120,
+  "timestampMs": 31075,
+  "confidence": null
+ },
+ {
+  "text": " kept",
+  "startMs": 31120,
+  "endMs": 31404,
+  "timestampMs": 31254,
+  "confidence": null
+ },
+ {
+  "text": " evolving",
+  "startMs": 31404,
+  "endMs": 31768,
+  "timestampMs": 31586,
+  "confidence": null
+ },
+ {
+  "text": " bigger",
+  "startMs": 31768,
+  "endMs": 32060,
+  "timestampMs": 31914,
+  "confidence": null
+ },
+ {
+  "text": " brains,",
+  "startMs": 32060,
+  "endMs": 32771,
+  "timestampMs": 32416,
+  "confidence": null
+ },
+ {
+  "text": " but",
+  "startMs": 32771,
+  "endMs": 33017,
+  "timestampMs": 32894,
+  "confidence": null
+ },
+ {
+  "text": " nobody",
+  "startMs": 33017,
+  "endMs": 33509,
+  "timestampMs": 33263,
+  "confidence": null
+ },
+ {
+  "text": " really",
+  "startMs": 33509,
+  "endMs": 34002,
+  "timestampMs": 33756,
+  "confidence": null
+ },
+ {
+  "text": " knows.",
+  "startMs": 34002,
+  "endMs": 34685,
+  "timestampMs": 34344,
+  "confidence": null
+ },
+ {
+  "text": " Humans",
+  "startMs": 35486,
+  "endMs": 35945,
+  "timestampMs": 35716,
+  "confidence": null
+ },
+ {
+  "text": " might",
+  "startMs": 35945,
+  "endMs": 36347,
+  "timestampMs": 36146,
+  "confidence": null
+ },
+ {
+  "text": " never",
+  "startMs": 36347,
+  "endMs": 36706,
+  "timestampMs": 36527,
+  "confidence": null
+ },
+ {
+  "text": " exist",
+  "startMs": 36706,
+  "endMs": 37123,
+  "timestampMs": 36915,
+  "confidence": null
+ },
+ {
+  "text": " at",
+  "startMs": 37123,
+  "endMs": 37238,
+  "timestampMs": 37181,
+  "confidence": null
+ },
+ {
+  "text": " all.",
+  "startMs": 37238,
+  "endMs": 37712,
+  "timestampMs": 37475,
+  "confidence": null
+ },
+ {
+  "text": " No",
+  "startMs": 38512,
+  "endMs": 38886,
+  "timestampMs": 38699,
+  "confidence": null
+ },
+ {
+  "text": " cities.",
+  "startMs": 38886,
+  "endMs": 39523,
+  "timestampMs": 39205,
+  "confidence": null
+ },
+ {
+  "text": " No",
+  "startMs": 39883,
+  "endMs": 39973,
+  "timestampMs": 39928,
+  "confidence": null
+ },
+ {
+  "text": " history.",
+  "startMs": 39973,
+  "endMs": 40911,
+  "timestampMs": 40439,
+  "confidence": null
+ },
+ {
+  "text": " Just",
+  "startMs": 41271,
+  "endMs": 41440,
+  "timestampMs": 41356,
+  "confidence": null
+ },
+ {
+  "text": " dinosaurs,",
+  "startMs": 41440,
+  "endMs": 42330,
+  "timestampMs": 41885,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 42330,
+  "endMs": 42449,
+  "timestampMs": 42390,
+  "confidence": null
+ },
+ {
+  "text": " 66",
+  "startMs": 42449,
+  "endMs": 42973,
+  "timestampMs": 42711,
+  "confidence": null
+ },
+ {
+  "text": " million",
+  "startMs": 42973,
+  "endMs": 43587,
+  "timestampMs": 43280,
+  "confidence": null
+ },
+ {
+  "text": " more",
+  "startMs": 43587,
+  "endMs": 43933,
+  "timestampMs": 43760,
+  "confidence": null
+ },
+ {
+  "text": " years.",
+  "startMs": 43933,
+  "endMs": 44665,
+  "timestampMs": 44299,
+  "confidence": null
+ },
+ {
+  "text": " Would",
+  "startMs": 45465,
+  "endMs": 45871,
+  "timestampMs": 45668,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 45871,
+  "endMs": 46012,
+  "timestampMs": 45942,
+  "confidence": null
+ },
+ {
+  "text": " want",
+  "startMs": 46012,
+  "endMs": 46286,
+  "timestampMs": 46149,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 46286,
+  "endMs": 46419,
+  "timestampMs": 46353,
+  "confidence": null
+ },
+ {
+  "text": " live",
+  "startMs": 46419,
+  "endMs": 46747,
+  "timestampMs": 46583,
+  "confidence": null
+ },
+ {
+  "text": " alongside",
+  "startMs": 46880,
+  "endMs": 47626,
+  "timestampMs": 47253,
+  "confidence": null
+ },
+ {
+  "text": " dinosaurs?",
+  "startMs": 47626,
+  "endMs": 48372,
+  "timestampMs": 47999,
+  "confidence": null
+ },
+ {
+  "text": " Comment",
+  "startMs": 48892,
+  "endMs": 49369,
+  "timestampMs": 49131,
+  "confidence": null
+ },
+ {
+  "text": " below.",
+  "startMs": 49369,
+  "endMs": 49934,
+  "timestampMs": 49652,
+  "confidence": null
+ }
+]

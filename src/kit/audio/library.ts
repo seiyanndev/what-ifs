@@ -27,6 +27,7 @@ export const SFX_NAMES = [
   "synth_horn",
   "choir",
   "clunk",
+  "roar",
 ] as const;
 export type SfxName = (typeof SFX_NAMES)[number];
 
@@ -52,6 +53,7 @@ export const SFX_GAIN: Partial<Record<SfxName, number>> = {
   synth_horn: 0.55,
   choir: 0.55,
   clunk: 0.8,
+  roar: 0.75,
   wind: 0.3,
   swell: 0.6,
   stamp_slam: 0.68,

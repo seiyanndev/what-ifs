@@ -61,7 +61,11 @@ export type EffectsSpec = {
   fallingScrolls?: boolean;
   /** Books burst off a shelf and flap toward the camera from `at` seconds. */
   flyingBooks?: { at?: number; position?: [number, number, number]; count?: number };
-  asteroid?: { at?: number; target?: [number, number, number] };
+  /** Asteroid strike at `at` s. On GLOBE it hits the front of the globe (turn `geo.view` to the impact site).
+   *  `miss: true` flies past instead; `miss: "whatif"` hits on the REAL side of a split and misses on the WHAT IF side. */
+  asteroid?: { at?: number; target?: [number, number, number]; from?: [number, number, number]; size?: number; miss?: boolean | "whatif" };
+  /** Impact winter: ash drifts down and the sky darkens from `from` s. */
+  ashfall?: { from?: number; amount?: number };
   /** `flanks: true` splits it into two groups left and right that frame the action instead of covering it. */
   /** A stone statue of a preset on a plinth. `vanishAt` crumbles it away, `returnAt` raises it back (seconds). */
   statue?: { preset: PresetId; mark?: string | [number, number, number]; heading?: number; scale?: number; vanishAt?: number; returnAt?: number };
@@ -89,6 +93,10 @@ export type DressingSpec = {
   closeAt?: number;
   /** Vanish in a puff of smoke at this second (shrinks away with a dust burst). */
   vanishAt?: number;
+  /** Creatures (Dinosaur, Mammal): species ("trex" | "raptor" | "sauropod") and a pose timeline. */
+  species?: string;
+  anim?: { pose: string; at?: number }[];
+  seed?: string;
   /** Only on one side of the timeline split ("real" = before / left side, "whatif" = after / right side). */
   only?: "real" | "whatif";
 };

@@ -140,6 +140,19 @@ Review outputs: the `Headgear`, `Costumes` and `Props` stills and the `CostumeTu
 
 Review outputs: the `Cast` still and the `CrowdDemo` video, rendered to `out/char/`.
 
+## Creatures (Day 6)
+
+Code is in `src/kit/creatures/Creatures.tsx`. Toy animals in the same figurine style (toon, ink), animated purely from the frame.
+- **`<Dinosaur species="trex"|"raptor"|"sauropod" pose prevPose mix t walkT />`** faces +X (side profile). The T-rex is a big biped with a big head and jaw (teeth show when it opens), the raptor is small and feathered with clever hands, and the sauropod has a long neck on four legs. Tails sway, bodies breathe, and walks swing the legs and travel along the facing direction.
+- **`<Mammal pose />`** is a small early mammal (shrew-like) facing the camera: big ears and eyes, twitchy nose and whiskers, trembles when scared, ears flatten back.
+- **Eyes:** a white ball with a pupil and highlight pinned to its surface (it looks around), an upper lid (seeded blinks, half-lidded stares, wide when scared) and a brow (inner end lifts when worried).
+- **Poses (`CREATURE_POSES`, blend over 0.3 s):** idle, lookUp, stare (the head turns to the camera whatever the body's rotation, and the pupils converge on it), roar (jaw opens and shudders), walk, useStick (raptor holds and taps a stick), hide, worried, scared, sniff, happy.
+- **In scenes.json** they're dressing items with a pose timeline: `{ "item": "Dinosaur", "species": "trex", "at": [x,y,z], "rotation": 15, "anim": [{ "pose": "idle" }, { "pose": "roar", "at": 1.3 }] }`. The old `Dino` dressing is now the animated sauropod.
+- **Thumbnail sides** take `"creature": { "item": "Dinosaur", "species": "trex", "pose": "happy", "position": [-1.25, 0, 0.4] }` instead of a preset.
+- **Sizes:** the T-rex is about 2.6 units tall, the raptor about 1.2 (use scale 1.2–1.5 next to people), the sauropod about 3.2, the mammal about 0.45 (scale 2.5–4.5 for medium and close shots).
+
+Review output: the `Creatures` still in `out/char/creatures.png`.
+
 ## Motion (step 3e, approved)
 
 Code is in `src/kit/actions/`: `core.ts` (types, easing, keyframes, pose maths), `library.ts` (the actions), `Performer.tsx`.
@@ -201,7 +214,7 @@ It wires up the sky or background, painted backdrop, light rig, the diorama, the
 - **Interiors** sit on a square dollhouse `RoomBase` (back and left walls), with a warm point light that is strong at night.
 
 ### Set dressing (`dressing.tsx`, reuse for new sets)
-- **Nature:** Cypress, RoundTree, PineTree, PalmTree, Bush, Fern, Rock, Volcano, Dino.
+- **Nature:** Cypress, RoundTree, PineTree, PalmTree, Bush, Fern, Rock, Volcano, Dino (animated sauropod), `RockSpire` (a tall weathered stone column, `h`; a row of them reads like a skyline of ruins).
 - **Architecture:** Column, House (ancient, medieval, tudor or modern; `shutters` 0 open → 1 closed), Temple, Tower, Wall, Skyscraper, Factory (sawtooth roof, chimneys puffing smoke).
 - **Printing and knowledge:** `PrintingPress` (Gutenberg-style wooden screw press; the platen and lever cycle every 2.4 s, so a `clunk` SFX at 0.6 s + every 2.4 s lands on the press) and `IronGate` (bars with gold spikes and a padlock, `w`, `h`).
 - **Signs and inventions:** `Sign` (canvas text on a board; `stone`, `neon` or `wood`; `posts`, post `height`; neon glows at night) and `Aeolipile` (Hero's steam engine, also a hand prop `aeolipile`).
@@ -242,7 +255,8 @@ Code is in `src/kit/effects/`: `Shake.tsx`, `YearStamp.tsx`, `TimelineSplit.tsx`
 - **`ShipFleet`** puts `ToyShip`s with wakes in a v, line or grid formation, sailing along `heading` at `speed`.
 - **`FallingScrolls`** has tumbling scrolls raining down (it loops).
 - **`FlyingBooks`** bursts books off a shelf: they flap toward the camera like birds and fade out after about 3 s (scenes.json `effects.flyingBooks: { at, position, count }`).
-- **`Asteroid from to impactAt`** sends a rock with a fiery trail in, accelerating. On impact it adds a fireball, light flash, shockwave ring, dust and sparks. Pair it with `<ImpactFlash at>` and `<Shake impacts={[impactAt]}>`.
+- **`Asteroid from to impactAt`** sends a rock with a fiery trail in, accelerating. On impact it adds a fireball, light flash, shockwave ring, dust and sparks. Pair it with `<ImpactFlash at>` and `<Shake impacts={[impactAt]}>`. `miss` makes it streak past and keep going (no impact); `blast` scales the explosion and its light (0.3 on a globe, or the light bleaches the globe white).
+- **`Ashfall` + `<AshTint>`:** grey ash drifting down and a dusty, darkening sky (impact winter). In scenes.json: `effects.ashfall: { from }`.
 - **`Crowd`** is re-exported from characters.
 - **Stone statues:** wrap anything in `<StoneContext.Provider value={STONE}>` (`look/stone.ts`). Every `ToonMaterial` inside turns to carved stone and faces fade to a faint carving. In episodes, `effects.statue` puts any preset on a plinth: it crumbles away at `vanishAt` (dust and rumble) and rises back at `returnAt` (sparks and ripple).
 
@@ -312,7 +326,7 @@ Uses **Kokoro**, a local neural TTS (Apache-2.0, so commercial use is fine; offl
 - Your own recording works too: put it at `raw.wav` and skip `npm run voice`.
 
 ### Sound library: `npm run sounds` (synthesized in code, no samples or licenses; deterministic; runs automatically after `npm install`, and the WAVs are git-ignored)
-- **`public/sfx/`:** stamp_slam, whoosh, ripple, war_drum, clash, waves (seamless 8 s loop), gong, crowd_cheer, rumble, impact, crackle (seamless 4 s fire loop), coins, page_flip, pop, sparkle, fanfare (royal brass call and held chord), wind (seamless 8 s loop), swell (orchestral crescendo into a hit), horn (epic low brass call), steam (hiss, seamless 4 s loop), hit (final orchestral hit), synth_horn (synth pad plus horn), choir (eerie "aah" choir cluster, 7.5 s) and clunk (wooden press thunk with an iron clank).
+- **`public/sfx/`:** stamp_slam, whoosh, ripple, war_drum, clash, waves (seamless 8 s loop), gong, crowd_cheer, rumble, impact, crackle (seamless 4 s fire loop), coins, page_flip, pop, sparkle, fanfare (royal brass call and held chord), wind (seamless 8 s loop), swell (orchestral crescendo into a hit), horn (epic low brass call), steam (hiss, seamless 4 s loop), hit (final orchestral hit), synth_horn (synth pad plus horn), choir (eerie "aah" choir cluster, 7.5 s), clunk (wooden press thunk with an iron clank) and roar (dinosaur growl that falls in pitch).
 - **`public/music/`:** 8-bar seamless loops:
   - **epic_tense:** D minor, 100 bpm, drums, ostinato and brass
   - **mysterious:** A minor, 80 bpm, pad and celesta
@@ -425,7 +439,7 @@ Options: `--no-voice` (estimated timings and silent narration, for layout checks
 ```
 - **Scene dressing:** `"dressing": [{ "item": "Sign", "at": [x,y,z], "rotation": 20, "scale": 1.3, "text": "SPQR", "style": "neon", "color": "#ff5ad8", "height": 1.75 }]` places any `DRESSING_ITEMS` piece (Column, Table, Aeolipile, Sign, House, Factory, Barrel…) in a scene. Houses and factories take `w`, `d`, `h`, and a House with `"closeAt": 3.1` swings its window shutters shut at that second.
 - **More geo options:** a fill's `"shrink": true` makes the colour retreat (an empire breaking up), `"pulse": true` makes it glow, and `opacity` sets its strength. A route's `"ships": 3` sails a small fleet (extra ships have no trail) with `"sail"` colour.
-- **More scene options:** `"captions": "top"` moves a scene's captions up (use it when the action is low in frame, like a fall). `"musicDrop": true` cuts the music at the start of any scene and swells it back. A character's `"elder": true` gives the elder body plus grey hair and beard. `geo.flags` plants flags on a MAP_REGION that pop in at `at_time`. `effects.statue` adds a stone statue that vanishes and returns. A character's `"props": { "right": "quill" }` swaps what they hold (any prop type, or `"none"`). Dressing takes `"vanishAt": 1.8` (shrinks away in a puff of smoke) and `"only": "real" | "whatif"` (show it on one side of the split only, e.g. the printing press that disappears in the What If timeline). `"ships": "junk"` makes every ship in the scene a Chinese junk. `effects.shipFleet` takes `speed` (default 1.2 units per second; use about 0.5 in long scenes so the fleet stays in frame), `position` and `scale`. `"plagueFog": { "from": 0.5 }` rolls the fog in from that second, and the fog never appears on the What If side of a split. Geo labels take `size` (about 0.024 on a zoomed-in globe, or the label overflows the frame). Looping SFX in `sfx` (wind, waves, crackle) last until the scene ends.
+- **More scene options:** `"captions": "top"` moves a scene's captions up (use it when the action is low in frame, like a fall). `"musicDrop": true` cuts the music at the start of any scene and swells it back. A character's `"elder": true` gives the elder body plus grey hair and beard. `geo.flags` plants flags on a MAP_REGION that pop in at `at_time`. `effects.statue` adds a stone statue that vanishes and returns. `effects.asteroid` on a GLOBE hits the front of the globe (turn `geo.view` to the impact site, e.g. Chicxulub `[-89.5, 21.3]`); `"miss": true` flies past instead (whoosh, no shake), and `"miss": "whatif"` hits on the REAL side of a split and streaks past on the WHAT IF side. A character's `"props": { "right": "quill" }` swaps what they hold (any prop type, or `"none"`). Dressing takes `"vanishAt": 1.8` (shrinks away in a puff of smoke) and `"only": "real" | "whatif"` (show it on one side of the split only, e.g. the printing press that disappears in the What If timeline). `"ships": "junk"` makes every ship in the scene a Chinese junk. `effects.shipFleet` takes `speed` (default 1.2 units per second; use about 0.5 in long scenes so the fleet stays in frame), `position` and `scale`. `"plagueFog": { "from": 0.5 }` rolls the fog in from that second, and the fog never appears on the What If side of a split. Geo labels take `size` (about 0.024 on a zoomed-in globe, or the label overflows the frame). Looping SFX in `sfx` (wind, waves, crackle) last until the scene ends.
 - **Automatic SFX:** year stamp (stamp_slam), split (ripple plus the music drop), ripple transition (whoosh), asteroid (impact), fire (crackle loop), crowd cheer (crowd_cheer), and waves under PORT and BEACH scenes.
 - **Timing is in seconds relative to the scene.** Scene lengths come from the narration, so write about 8–20 words per scene. A 60–75 s episode is about 140–180 words.
 - **Narration markup:** `*emphasis*`, `word{spoken}` (no spaces inside the braces), and `...` for a pause. Years are read naturally.

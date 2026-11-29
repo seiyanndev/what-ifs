@@ -425,6 +425,26 @@ const SFX = {
     reverb(b, 0.4, 1.5, 0.4);
     return b;
   },
+  /** Dinosaur roar: a pitch-falling growl (saw + formant-filtered noise) with a throaty rattle and a big room. */
+  roar: () => {
+    const b = buf(2.6);
+    const nz = noiseGen(501);
+    const bp1 = new Biquad("bp", 420, 1.6);
+    const bp2 = new Biquad("bp", 900, 2.5);
+    const lp = new Biquad("lp", 1600, 0.9);
+    let ph = 0;
+    add(b, 0, 2.2, (t) => {
+      const f = 95 * Math.exp(-t * 0.55) + 38;
+      ph += f / SR;
+      const rattle = 0.6 + 0.4 * Math.sin(TAU * 31 * t);
+      const env = Math.min(1, t / 0.12) * Math.exp(-Math.max(0, t - 0.9) * 2.2);
+      bp1.set(420 - t * 120, 1.6);
+      const x = nz();
+      return (lp.run(saw(ph) * 0.9 + saw(ph * 1.5) * 0.35) * 0.55 + bp1.run(x) * 0.9 + bp2.run(x) * 0.4) * rattle * env;
+    });
+    reverb(b, 0.35, 1.4, 0.5);
+    return b;
+  },
   /** Press clunk: a heavy wooden thunk with a short iron clank (printing press, machinery). */
   clunk: () => {
     const b = buf(1.4);
