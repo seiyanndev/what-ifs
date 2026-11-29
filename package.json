@@ -59,7 +59,8 @@
     "voice:setup": "bash scripts/tts-setup.sh",
     "voice": ".venv-tts/bin/python scripts/tts.py",
     "episode": "node scripts/episode.mjs",
-    "progress": "node scripts/progress.mjs"
+    "progress": "node scripts/progress.mjs",
+    "live": "node scripts/live.mjs"
   },
   "allowScripts": {
     "esbuild": false

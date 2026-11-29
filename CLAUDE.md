@@ -340,7 +340,9 @@ npm run episode -- <name> --scene 4   # one scene only   → out/<name>-scene4.m
 npm run episode -- <name>             # final 1080×1920  → out/<name>.mp4 (mastered -14 LUFS)
 npm run episode -- <name> --thumb     # thumbnail        → out/<name>-thumb.png + .jpg
 npm run progress -- [name] [--watch]  # live % of a running render (newest run if no name)
+npm run live                          # live dashboard in the browser → http://localhost:4747
 ```
+- **Live dashboard (`npm run live`):** keep it open in a browser tab while you render. It shows a big live percentage, the progress bar, frames, the current scene (highlighted), elapsed time and a ticking time-left, the stage chips (Video → Soundtrack → Mastering → Done), and a strip of stills from every scene that fills in as each one finishes (scenes reused from the cache are dimmed with ↺). The tab title shows the percentage too, so you can watch it from another tab. It polls `out/.progress/*.json` every second, grabs stills from `out/.chunks/` with FFmpeg (cached in `out/.progress/stills/`), lists earlier runs, and flags a render that stopped or failed. Node only, no extra dependencies; `--port N` changes the port.
 - **Live progress:** every render shows one overall bar (`████░░ 42.3%  610/1532 frames · scene 4/9 ideas-spread · ~6m 10s left`), updated per frame. Video frames are 0–92%, the soundtrack 92–98%, mastering 98–100%; cached scenes don't count, so the bar tracks real work. In a terminal it's one updating line; in a log file it prints every 5%. The same numbers go to `out/.progress/<name>.json`, which `npm run progress` reads (`--watch` keeps it updating, and it flags a run that stopped or failed).
 Options: `--no-voice` (estimated timings and silent narration, for layout checks), `--voice bm_lewis`, `--redo-voice`, `--concurrency N`. Set `REMOTION_BROWSER_EXECUTABLE` if Remotion can't download its browser.
 
@@ -467,6 +469,7 @@ out/                  renders (git-ignored)
 |---|---|
 | `npm run episode -- <name> [--preview\|--thumb\|--scene N]` | **Daily:** scenes.json → mastered MP4 / preview / thumbnail |
 | `npm run progress -- [name] [--watch]` | Live percentage, frames, current scene and time left of a running episode render |
+| `npm run live` | Live render dashboard at http://localhost:4747 (percentage, stage, time left, scene stills) |
 | `npm run dev` | Open Remotion Studio to preview compositions |
 | `npm run render:test` | Render the 3 s spinning cube to `out/test.mp4` |
 | `npm run render:look` | Render the 4 s sunset plaza look test to `out/look-test.mp4` |
