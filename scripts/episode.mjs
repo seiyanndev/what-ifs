@@ -11,7 +11,7 @@
 // Steps: build script.txt from the scenes' narration → narrator (Kokoro) unless you recorded raw.* yourself
 // → clean + transcribe + align (scripts/audio.mjs) → split the word timings into scenes → render → master.
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -166,6 +166,53 @@ if (!existsSync(path.join(bundleDir, "index.html"))) {
 }
 const render = (comp, out, a) => run("npx", ["remotion", "render", bundleDir, comp, out, ...a, ...browser, ...conc], { cwd: ROOT });
 
+// ---------------------------------------------------------------------------
+// Live progress: one overall percentage for the whole run (video frames ≈ 92%, soundtrack 6%, master 2%).
+// Printed as a single updating line in a terminal (a line per ~5% when logged to a file), and written to
+// out/.progress/<name>.json so `npm run progress -- <name>` (or Claude) can read the exact number.
+// ---------------------------------------------------------------------------
+const progressFile = path.join(outDir, ".progress", `${name}.json`);
+mkdirSync(path.dirname(progressFile), { recursive: true });
+const prog = { episode: name, mode: has("preview") ? "preview" : opt("scene") ? `scene ${opt("scene")}` : has("thumb") ? "thumbnail" : "final", stage: "starting", percent: 0, framesDone: 0, framesTotal: 0, scene: null, startedAt: Date.now() };
+let lastPrinted = -1;
+process.on("exit", (code) => {
+  if (prog.stage !== "done" && prog.stage !== "starting") writeFileSync(progressFile, JSON.stringify({ ...prog, stage: code ? "failed" : "stopped", updatedAt: Date.now() }, null, 1));
+});
+const bar = (pct) => "█".repeat(Math.round(pct / 5)).padEnd(20, "░");
+const fmt = (sec) => (sec >= 60 ? `${Math.floor(sec / 60)}m ${String(Math.round(sec % 60)).padStart(2, "0")}s` : `${Math.round(sec)}s`);
+const report = (patch) => {
+  Object.assign(prog, patch, { updatedAt: Date.now() });
+  const vid = prog.framesTotal ? prog.framesDone / prog.framesTotal : prog.stage === "starting" ? 0 : 1;
+  const pct = prog.stage === "done" ? 100 : prog.stage === "mastering" ? 98 : prog.stage === "soundtrack" ? 92 : Math.min(92, 92 * vid);
+  prog.percent = Math.round(pct * 10) / 10;
+  const el = (Date.now() - prog.startedAt) / 1000;
+  prog.etaSec = prog.stage === "video" && prog.framesDone > 3 ? Math.round((el / Math.max(1, pct)) * (100 - pct)) : null;
+  writeFileSync(progressFile, JSON.stringify(prog, null, 1));
+  const line = `  ${bar(pct)} ${pct.toFixed(1).padStart(5)}%  ${prog.stage === "video" ? `${prog.framesDone}/${prog.framesTotal} frames · ${prog.scene ?? ""}` : prog.stage}${prog.etaSec != null ? ` · ~${fmt(prog.etaSec)} left` : ""}`;
+  if (process.stdout.isTTY) process.stdout.write(`\r${line.padEnd(90)}${prog.stage === "done" ? "\n" : ""}`);
+  else if (Math.floor(pct / 5) !== Math.floor(lastPrinted / 5) || prog.stage === "done") console.log(line);
+  lastPrinted = pct;
+};
+
+/** Render with live frame progress (parses the CLI's "Rendered n/m" lines). */
+const renderLive = (comp, out, a, onFrames) =>
+  new Promise((resolve, reject) => {
+    const p = spawn("npx", ["remotion", "render", bundleDir, comp, out, ...a.filter((x) => !x.startsWith("--log")), "--log=info", ...browser, ...conc], { cwd: ROOT });
+    let tail = "";
+    let err = "";
+    const onData = (d) => {
+      tail = (tail + d.toString()).slice(-400);
+      const m = [...tail.matchAll(/Rendered (\d+)\/(\d+)/g)].at(-1);
+      if (m) onFrames(Number(m[1]), Number(m[2]));
+    };
+    p.stdout.on("data", onData);
+    p.stderr.on("data", (d) => {
+      err = (err + d.toString()).slice(-4000);
+      onData(d);
+    });
+    p.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`remotion render failed (${code})\n${err}`))));
+  });
+
 const thumbFrame = () => {
   const pick = scenes.find((s) => s.thumb) ?? (splitIndex >= 0 ? scenes[splitIndex] : scenes[0]);
   const off = pick.effects?.timelineSplit ? Math.min(pick.durationInFrames - 2, Math.round(1.2 * FPS)) : Math.round(pick.durationInFrames * 0.55);
@@ -212,18 +259,25 @@ const sceneKey = (s) => {
     .slice(0, 12);
 };
 
-const renderScenes = (list) => {
+const renderScenes = async (list) => {
   const files = [];
   let rendered = 0;
   const t0 = Date.now();
+  const fileOf = (s) => path.join(chunkDir, `${String(s.index + 1).padStart(2, "0")}-${sceneKey(s)}.mp4`);
+  const todo = list.filter((s) => !existsSync(fileOf(s)));
+  let done = 0;
+  report({ stage: "video", framesDone: 0, framesTotal: todo.reduce((n, s) => n + s.durationInFrames, 0) });
   for (const s of list) {
-    const file = path.join(chunkDir, `${String(s.index + 1).padStart(2, "0")}-${sceneKey(s)}.mp4`);
+    const file = fileOf(s);
     files.push(file);
     if (existsSync(file)) continue;
     rendered++;
-    console.log(`  scene ${s.index + 1}/${scenes.length} ${s.id ?? s.set} (${s.durationInFrames} frames)…`);
+    const label = `scene ${s.index + 1}/${scenes.length} ${s.id ?? s.set}`;
+    if (!process.stdout.isTTY) console.log(`  ${label} (${s.durationInFrames} frames)…`);
     const tmp = file.replace(/\.mp4$/, ".part.mp4");
-    render("Episode", tmp, [`--props=${qualityPath}`, `--frames=${s.from}-${s.from + s.durationInFrames - 1}`, `--scale=${scale}`, `--crf=${crf}`, "--muted", "--log=error"]);
+    await renderLive("Episode", tmp, [`--props=${qualityPath}`, `--frames=${s.from}-${s.from + s.durationInFrames - 1}`, `--scale=${scale}`, `--crf=${crf}`, "--muted"], (n) => report({ framesDone: done + n, scene: label }));
+    done += s.durationInFrames;
+    report({ framesDone: done, scene: label });
     execFileSync("mv", [tmp, file]);
   }
   const reused = list.length - rendered;
@@ -245,7 +299,8 @@ if (sceneArg) {
   const s = scenes[Number(sceneArg) - 1];
   if (!s) die(`No scene ${sceneArg} (episode has ${scenes.length}).`);
   step(`Scene ${sceneArg} only (preview size)`);
-  const [file] = renderScenes([s]);
+  const [file] = await renderScenes([s]);
+  report({ stage: "done" });
   const out = path.join(outDir, `${name}-scene${sceneArg}.mp4`);
   execFileSync("cp", [file, out]);
   console.log(`\n✔ ${path.relative(ROOT, out)}  (silent; scene preview)`);
@@ -253,7 +308,7 @@ if (sceneArg) {
 }
 
 step(preview ? "Rendering preview scenes (540×960, preview quality)" : "Rendering scenes (1080×1920, final quality)");
-const files = renderScenes(scenes);
+const files = await renderScenes(scenes);
 const video = path.join(chunkDir, "video.mp4");
 concat(files, video);
 
@@ -265,6 +320,7 @@ const audioKey = createHash("sha1")
 const audio = path.join(outDir, ".chunks", name, `audio-${audioKey}.wav`);
 if (!existsSync(audio)) {
   step("Rendering the soundtrack (narration + music + SFX)");
+  report({ stage: "soundtrack" });
   for (const f of readdirSync(path.dirname(audio))) if (/^audio-.*\.wav$/.test(f)) execFileSync("rm", ["-f", path.join(path.dirname(audio), f)]);
   render("Episode", audio, [`--props=${qualityPath}`, "--codec=wav", "--log=error"]);
 } else step("Soundtrack unchanged (cached)");
@@ -273,10 +329,12 @@ if (!existsSync(audio)) {
 // 6. Master: two-pass loudnorm → -14 LUFS, -1 dBTP; mux with the concatenated video (stream copy)
 // ---------------------------------------------------------------------------
 step("Mastering audio to -14 LUFS + muxing");
+report({ stage: "mastering" });
 const final = path.join(outDir, `${name}${preview ? "-preview" : ""}.mp4`);
 const measure = spawnSync("ffmpeg", ["-hide_banner", "-i", audio, "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" });
 const m = JSON.parse(measure.stderr.slice(measure.stderr.lastIndexOf("{")));
 const ln = `loudnorm=I=-14:TP=-1:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
 run("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", ln, "-ar", "48000", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", final]);
+report({ stage: "done" });
 console.log(`\n✔ ${path.relative(ROOT, final)}  (${(total / FPS).toFixed(1)} s)`);
 if (!preview) console.log("  Thumbnail: npm run episode -- " + name + " --thumb");

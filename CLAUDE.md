@@ -339,7 +339,9 @@ npm run episode -- <name> --preview   # half-res check   → out/<name>-preview.
 npm run episode -- <name> --scene 4   # one scene only   → out/<name>-scene4.mp4
 npm run episode -- <name>             # final 1080×1920  → out/<name>.mp4 (mastered -14 LUFS)
 npm run episode -- <name> --thumb     # thumbnail        → out/<name>-thumb.png + .jpg
+npm run progress -- [name] [--watch]  # live % of a running render (newest run if no name)
 ```
+- **Live progress:** every render shows one overall bar (`████░░ 42.3%  610/1532 frames · scene 4/9 ideas-spread · ~6m 10s left`), updated per frame. Video frames are 0–92%, the soundtrack 92–98%, mastering 98–100%; cached scenes don't count, so the bar tracks real work. In a terminal it's one updating line; in a log file it prints every 5%. The same numbers go to `out/.progress/<name>.json`, which `npm run progress` reads (`--watch` keeps it updating, and it flags a run that stopped or failed).
 Options: `--no-voice` (estimated timings and silent narration, for layout checks), `--voice bm_lewis`, `--redo-voice`, `--concurrency N`. Set `REMOTION_BROWSER_EXECUTABLE` if Remotion can't download its browser.
 
 ### Speed: scene cache + preview quality
@@ -464,6 +466,7 @@ out/                  renders (git-ignored)
 | Command | What it does |
 |---|---|
 | `npm run episode -- <name> [--preview\|--thumb\|--scene N]` | **Daily:** scenes.json → mastered MP4 / preview / thumbnail |
+| `npm run progress -- [name] [--watch]` | Live percentage, frames, current scene and time left of a running episode render |
 | `npm run dev` | Open Remotion Studio to preview compositions |
 | `npm run render:test` | Render the 3 s spinning cube to `out/test.mp4` |
 | `npm run render:look` | Render the 4 s sunset plaza look test to `out/look-test.mp4` |
