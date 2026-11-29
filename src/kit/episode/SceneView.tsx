@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoC
 import { Performer, type Cue } from "../actions";
 import { captionsToWords, TitleCard } from "../captions";
 import { BODY_TYPES, HAIR_COLORS, PRESETS, PresetCharacter, talkFromWords } from "../characters";
-import { Asteroid, Burst, Crowd, FallingScrolls, Fire, ImpactFlash, PlagueFog, PlagueTint, Shake, ShipFleet, STAMP_IMPACT, YearStamp } from "../effects";
+import { Asteroid, Burst, Crowd, FallingScrolls, FlyingBooks, Fire, ImpactFlash, PlagueFog, PlagueTint, Shake, ShipFleet, STAMP_IMPACT, YearStamp } from "../effects";
 import { STONE, StoneContext, ToonMaterial } from "../look";
 import { boundsAround, DRESSING_ITEMS, mixView, SETS, SetScene, type GeoBounds, type LonLat } from "../sets";
 import type { CharacterSpec, ResolvedScene } from "./spec";
@@ -49,9 +49,17 @@ const CharacterView: React.FC<{ c: CharacterSpec; scene: ResolvedScene; words: R
         },
       }
     : {};
+  const costume0 = elder.costume ?? p.costume;
+  const swap = (k: "left" | "right") => {
+    const v = c.props?.[k];
+    if (v === undefined) return costume0.props?.[k];
+    return v === "none" ? undefined : { type: v as never };
+  };
+  const costume = c.props ? { ...costume0, props: { left: swap("left"), right: swap("right") } } : elder.costume;
   return (
     <Performer
       {...elder}
+      costume={costume}
       preset={c.preset}
       id={`${scene.index}-${side}-${idx}-${c.preset}`}
       position={markPos(scene, c.mark)}
@@ -152,14 +160,32 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
         {fx.fire ? <Fire position={markPos(scene, fx.fire.mark ?? "back")} scale={fx.fire.scale ?? 1.4} /> : null}
         {fx.fire ? <Burst position={markPos(scene, fx.fire.mark ?? "back")} at={10} kind="sparks" count={24} /> : null}
         {(scene.dressing ?? []).map((d, i) => {
+          if (d.only && ((d.only === "real" && side === "whatif") || (d.only === "whatif" && side === "real"))) return null;
+          // outside a split, "only" follows the grade: real pieces live before the split, what-if pieces after it
+          if (d.only && side === "a" && (d.only === "real") !== (whatIf < 0.5)) return null;
           const Item = DRESSING_ITEMS[d.item] as React.FC<Record<string, unknown>>;
           const at = typeof d.at === "string" ? markPos(scene, d.at) : d.at;
+          const vf = d.vanishAt !== undefined ? Math.round(d.vanishAt * fps) : -1;
+          const gone = vf >= 0 ? interpolate(frame, [vf, vf + 12], [0, 1], { ...clamp, easing: Easing.in(Easing.back(1.8)) }) : 0;
+          if (gone >= 1 && frame > vf + 40) return null;
           const shutters = d.closeAt !== undefined ? interpolate(frame, [d.closeAt * fps, d.closeAt * fps + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) }) : undefined;
-          return <Item key={`dr${i}`} position={at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} />;
+          const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} />;
+          if (vf < 0) return <group key={`dr${i}`}>{item}</group>;
+          return (
+            <group key={`dr${i}`}>
+              {gone < 1 ? (
+                <group position={at} scale={[1 + gone * 0.25, Math.max(0.001, 1 - gone), 1 + gone * 0.25]}>
+                  {item}
+                </group>
+              ) : null}
+              <Burst position={[at[0], at[1] + 0.9, at[2]]} at={vf + 2} kind="dust" count={34} power={1.6} color="#d9d2c4" seed={`van-${scene.index}-${i}`} />
+            </group>
+          );
         })}
         {fogAmt > 0 ? <PlagueFog amount={fogAmt} position={[-(1 - fogAmt) * 4.5, 0, 0]} /> : null}
         {fx.statue ? <StatueFx spec={fx.statue} scene={scene} /> : null}
         {fx.shipFleet ? <ShipFleet count={fx.shipFleet.count ?? 7} formation={fx.shipFleet.formation ?? "v"} heading={fx.shipFleet.heading ?? 90} position={fx.shipFleet.position ?? [-3.8, 0.06, -2.1]} speed={fx.shipFleet.speed ?? 1.2} scale={fx.shipFleet.scale ?? 1} spacing={1.25} /> : null}
+        {fx.flyingBooks ? <FlyingBooks position={fx.flyingBooks.position} at={Math.round((fx.flyingBooks.at ?? 0.5) * fps)} count={fx.flyingBooks.count ?? 12} seed={`books-${scene.index}`} /> : null}
         {fx.fallingScrolls ? <FallingScrolls position={[0, 0, -0.5]} area={[7, 4]} top={6} /> : null}
         {fx.asteroid ? <Asteroid impactAt={impact} start={Math.max(0, impact - 44)} from={[-5.5, 10.5, -7]} to={fx.asteroid.target ?? [1.6, 0, -2.2]} /> : null}
         {fx.crowd

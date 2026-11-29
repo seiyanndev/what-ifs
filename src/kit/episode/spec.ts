@@ -1,7 +1,7 @@
 import type { Caption } from "@remotion/captions";
 import { ACTION_NAMES, type ActionName } from "../actions";
 import { MUSIC_MOODS, SFX_NAMES, type MusicMood, type SfxName } from "../audio";
-import { EXPRESSIONS, PRESETS, type ExpressionName, type PresetId } from "../characters";
+import { EXPRESSIONS, PRESETS, PROP_TYPES, type ExpressionName, type PresetId } from "../characters";
 import type { Era, TimeOfDay } from "../look";
 import { DRESSING_ITEMS, SETS, type CameraMove, type CameraName, type SetName, type LonLat } from "../sets";
 
@@ -22,6 +22,8 @@ export type CharacterSpec = {
   /** Show this person in old age (elder body, grey hair/beard). */
   elder?: boolean;
   expression?: ExpressionName;
+  /** Swap what they hold: { "right": "quill", "left": "book" } (any prop type), or "none" for empty hands. */
+  props?: { left?: string; right?: string };
   /** Action cues; the first defaults to idle at 0. */
   actions?: { action: ActionName; at?: number; params?: Record<string, number | string>; expression?: ExpressionName; heading?: number }[];
 };
@@ -57,6 +59,8 @@ export type EffectsSpec = {
   /** `speed` in units per second (default 1.2; lower it for long scenes so the fleet stays in frame). */
   shipFleet?: { count?: number; formation?: "v" | "line" | "grid"; heading?: number; speed?: number; position?: [number, number, number]; scale?: number };
   fallingScrolls?: boolean;
+  /** Books burst off a shelf and flap toward the camera from `at` seconds. */
+  flyingBooks?: { at?: number; position?: [number, number, number]; count?: number };
   asteroid?: { at?: number; target?: [number, number, number] };
   /** `flanks: true` splits it into two groups left and right that frame the action instead of covering it. */
   /** A stone statue of a preset on a plinth. `vanishAt` crumbles it away, `returnAt` raises it back (seconds). */
@@ -83,6 +87,10 @@ export type DressingSpec = {
   h?: number;
   /** House: open its window shutters, then swing them closed at this second. */
   closeAt?: number;
+  /** Vanish in a puff of smoke at this second (shrinks away with a dust burst). */
+  vanishAt?: number;
+  /** Only on one side of the timeline split ("real" = before / left side, "whatif" = after / right side). */
+  only?: "real" | "whatif";
 };
 
 export type SceneSpec = {
@@ -187,6 +195,10 @@ export const validateEpisode = (spec: EpisodeSpec): string[] => {
         check(marks.includes(c.mark), `${where}: set ${s.set} has no mark "${c.mark}".${suggest(c.mark, marks)} (marks: ${marks.join(", ")})`);
       }
       if (c.expression) check(exprs.includes(c.expression), `${where}: unknown expression "${c.expression}".${suggest(c.expression, exprs)}`);
+      for (const v of Object.values(c.props ?? {})) {
+        const props = [...(PROP_TYPES as readonly string[]), "none"];
+        if (v) check(props.includes(v), `${where}: unknown prop "${v}".${suggest(v, props)}`);
+      }
       for (const a of c.actions ?? []) {
         check((ACTION_NAMES as readonly string[]).includes(a.action), `${where}: unknown action "${a.action}".${suggest(a.action, ACTION_NAMES)}`);
         if (a.expression) check(exprs.includes(a.expression), `${where}: unknown expression "${a.expression}".${suggest(a.expression, exprs)}`);

@@ -306,3 +306,55 @@ export const ImpactFlash: React.FC<{ at: number; color?: string }> = ({ at, colo
   const o = interpolate(frame, [at - 1, at, at + 10], [0, 0.95, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return o > 0 ? <AbsoluteFill style={{ backgroundColor: color, opacity: o, pointerEvents: "none" }} /> : null;
 };
+
+// ---------------------------------------------------------------------------
+// FLYING_BOOKS: books burst off a shelf and flap out toward the camera like birds ("knowledge spreads").
+// ---------------------------------------------------------------------------
+const BOOK_COLORS = ["#8e3b38", "#2f5fa8", "#2f6b5a", "#c9962e", "#5a2f6a", "#b5463c"];
+export const FlyingBooks: React.FC<{ position?: V3; at: number; count?: number; spread?: number; seed?: string; area?: [number, number] }> = ({
+  position = [0, 1.2, -2.6],
+  at,
+  count = 12,
+  spread = 1,
+  seed = "books",
+  area = [2.4, 1.6],
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <group position={position}>
+      {Array.from({ length: count }, (_, i) => {
+        const r = (k: string) => random(`${seed}-${k}${i}`);
+        const t0 = at + i * 3 + Math.floor(r("d") * 4);
+        const t = (frame - t0) / fps;
+        if (t <= 0) return null;
+        const start: V3 = [(r("x") - 0.5) * area[0], (r("y") - 0.2) * area[1], 0];
+        const v: V3 = [(r("vx") - 0.5) * 2.6 * spread, 1.1 + r("vy") * 1.3, 2.2 + r("vz") * 1.6];
+        // flapping flight: gentle lift, slight drag, figure-eight wobble
+        const x = start[0] + v[0] * t + Math.sin(t * 3 + i) * 0.12;
+        const y = start[1] + v[1] * t - 0.35 * t * t + Math.sin(t * 6 + i) * 0.06;
+        const z = start[2] + v[2] * t;
+        const flap = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 16 + i * 1.7));
+        const color = BOOK_COLORS[i % BOOK_COLORS.length];
+        const fade = Math.max(0, Math.min(1, 1 - (t - 2.6) / 0.6));
+        if (fade <= 0) return null;
+        return (
+          <group key={i} position={[x, y, z]} rotation={[0.3 + Math.sin(t * 2 + i) * 0.2, Math.atan2(v[0], v[2]), Math.sin(t * 3 + i) * 0.25]} scale={0.55 * Math.min(1, t * 4) * fade}>
+            {[-1, 1].map((s) => (
+              <group key={s} rotation={[0, 0, s * flap]}>
+                <mesh position={[s * 0.16, 0, 0]}>
+                  <boxGeometry args={[0.32, 0.03, 0.42]} />
+                  <ToonMaterial color={color} />
+                </mesh>
+                <mesh position={[s * 0.15, 0.025, 0]}>
+                  <boxGeometry args={[0.28, 0.02, 0.38]} />
+                  <ToonMaterial color="#f4ecd8" rim={0} />
+                </mesh>
+              </group>
+            ))}
+          </group>
+        );
+      })}
+    </group>
+  );
+};

@@ -846,6 +846,73 @@ export const Lanterns: React.FC<At & { length?: number; w?: number; height?: num
   );
 };
 
+/** Gutenberg-style wooden screw press: two posts, a big screw with a lever, platen over the bed with a sheet
+ *  on the type. `working` cycles the press (platen down, lever swings) every ~2.4 s. About 2.3 units tall. */
+export const PrintingPress: React.FC<At & { working?: boolean }> = ({ working = true, ...p }) => {
+  const frame = useCurrentFrame();
+  const wood = "#7a4d2e";
+  const dark = "#5a3d28";
+  const iron = "#4a4a58";
+  const ph = ((frame / 30) % 2.4) / 2.4;
+  const press = working ? Math.max(0, Math.sin(Math.min(1, ph / 0.5) * Math.PI)) : 0; // down then up, then rest
+  const platenY = 1.32 - press * 0.16;
+  return (
+    <G {...p}>
+      {[-1, 1].map((s) => (
+        <Part key={s} geometry={roundedBox(0.18, 2.25, 0.2, 0.04)} position={[s * 0.6, 1.125, 0]} color={wood} ink="set" />
+      ))}
+      <Part geometry={roundedBox(1.5, 0.22, 0.32, 0.05)} position={[0, 2.2, 0]} color={dark} ink="set" />
+      <Part geometry={roundedBox(1.25, 0.16, 0.28, 0.04)} position={[0, 1.72, 0]} color={wood} ink="set" />
+      {/* screw + lever */}
+      <group position={[0, platenY + 0.1, 0]}>
+        <Part geometry={lathe("press-screw", [[0.07, 0], [0.09, 0.08], [0.07, 0.16], [0.09, 0.24], [0.07, 0.32], [0.09, 0.4], [0.07, 0.48], [0.07, 0.62], [0, 0.62]], 14)} color={iron} ink="prop" />
+        <group position={[0, 0.2, 0]} rotation={[0, -0.6 + press * 1.4, 0]}>
+          <Part geometry={roundedBox(0.9, 0.06, 0.06, 0.02)} position={[0.45, 0, 0]} color={dark} ink="prop" />
+          <Part geometry={roundedBox(0.09, 0.12, 0.09, 0.03)} position={[0.9, 0, 0]} color={wood} ink="prop" />
+        </group>
+      </group>
+      <Part geometry={roundedBox(0.8, 0.1, 0.55, 0.03)} position={[0, platenY, 0]} color={dark} ink="set" />
+      {/* bed with type forme and a sheet */}
+      <Part geometry={roundedBox(1.3, 0.14, 0.9, 0.04)} position={[0, 0.98, 0.12]} color={wood} ink="set" />
+      <Part geometry={roundedBox(0.7, 0.05, 0.5, 0.01)} position={[0, 1.07, 0.1]} color={iron} ink={false} />
+      <Part geometry={roundedBox(0.62, 0.012, 0.44, 0.004)} position={[0, 1.1, 0.1]} color="#f4ecd8" ink={false} rim={0} />
+      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <Part key={`${sx}${sz}`} geometry={roundedBox(0.1, 0.92, 0.1, 0.03)} position={[sx * 0.55, 0.46, 0.12 + sz * 0.35]} color={dark} ink="set" />))}
+      {/* a stack of printed sheets beside it */}
+      <Part geometry={roundedBox(0.4, 0.14, 0.3, 0.02)} position={[0.95, 0.07, 0.55]} color="#efe4c8" ink="prop" />
+    </G>
+  );
+};
+
+/** Iron gate / bars with a padlock — "knowledge locked away". `w` wide, `h` tall. */
+export const IronGate: React.FC<At & { w?: number; h?: number }> = ({ w = 2.4, h = 2.4, ...p }) => {
+  const iron = "#3d3a48";
+  const bars = Math.max(4, Math.round(w / 0.22));
+  return (
+    <G {...p}>
+      {[-1, 1].map((s) => (
+        <Part key={s} geometry={roundedBox(0.14, h + 0.1, 0.14, 0.04)} position={[(s * w) / 2, (h + 0.1) / 2, 0]} color={iron} ink="set" />
+      ))}
+      {[0.15, h * 0.55, h - 0.08].map((y) => (
+        <Part key={y} geometry={roundedBox(w, 0.08, 0.08, 0.02)} position={[0, y, 0]} color={iron} ink="set" />
+      ))}
+      {Array.from({ length: bars }, (_, i) => {
+        const x = -w / 2 + ((i + 0.5) * w) / bars;
+        return (
+          <group key={i} position={[x, 0, 0]}>
+            <Part geo={<cylinderGeometry args={[0.025, 0.025, h, 8]} />} position={[0, h / 2, 0]} color={iron} ink={false} />
+            <Part geo={<coneGeometry args={[0.05, 0.14, 8]} />} position={[0, h + 0.06, 0]} color="#c9962e" ink={false} />
+          </group>
+        );
+      })}
+      {/* padlock */}
+      <group position={[0, h * 0.55, 0.09]}>
+        <Part geometry={roundedBox(0.24, 0.2, 0.08, 0.04)} position={[0, -0.08, 0]} color="#d8a531" ink="prop" />
+        <Part geo={<torusGeometry args={[0.07, 0.018, 8, 16, Math.PI]} />} position={[0, 0.02, 0]} color="#8a8a96" ink={false} />
+      </group>
+    </G>
+  );
+};
+
 /** Name → component registry so episodes can place any dressing item by name ("dressing" in scenes.json). */
 export const DRESSING_ITEMS = {
   Column,
@@ -886,6 +953,8 @@ export const DRESSING_ITEMS = {
   Sign,
   Aeolipile,
   Factory,
+  PrintingPress,
+  IronGate,
   Pagoda,
   StepPyramid,
   Lanterns,

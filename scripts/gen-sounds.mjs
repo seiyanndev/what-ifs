@@ -425,6 +425,15 @@ const SFX = {
     reverb(b, 0.4, 1.5, 0.4);
     return b;
   },
+  /** Press clunk: a heavy wooden thunk with a short iron clank (printing press, machinery). */
+  clunk: () => {
+    const b = buf(1.4);
+    drum(b, 0, { f0: 140, f1: 60, decay: 0.16, noise: 0.55, gain: 1.1, len: 0.8, seed: 401 });
+    drum(b, 0.012, { f0: 320, f1: 180, decay: 0.05, noise: 0.25, gain: 0.5, len: 0.3, seed: 402 });
+    bell(b, 0.01, 74, { decay: 0.12, partials: [1, 2.76, 5.4, 8.9], amps: [1, 0.6, 0.35, 0.2], gain: 0.12, len: 0.6 });
+    reverb(b, 0.18, 0.6, 0.5);
+    return b;
+  },
   /** Eerie choir: a slow "aah" cluster (diminished, drifting) with breath, washed in a big hall reverb. */
   choir: () => {
     const b = buf(7.5);

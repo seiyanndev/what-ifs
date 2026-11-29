@@ -1,0 +1,730 @@
+[
+ {
+  "text": "What",
+  "startMs": 67,
+  "endMs": 339,
+  "timestampMs": 203,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 339,
+  "endMs": 458,
+  "timestampMs": 399,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 458,
+  "endMs": 637,
+  "timestampMs": 548,
+  "confidence": null
+ },
+ {
+  "text": " printing",
+  "startMs": 637,
+  "endMs": 1325,
+  "timestampMs": 981,
+  "confidence": null
+ },
+ {
+  "text": " press",
+  "startMs": 1325,
+  "endMs": 1588,
+  "timestampMs": 1457,
+  "confidence": null
+ },
+ {
+  "text": " was",
+  "startMs": 1588,
+  "endMs": 1834,
+  "timestampMs": 1711,
+  "confidence": null
+ },
+ {
+  "text": " never",
+  "startMs": 1834,
+  "endMs": 2157,
+  "timestampMs": 1996,
+  "confidence": null
+ },
+ {
+  "text": " invented?",
+  "startMs": 2157,
+  "endMs": 2922,
+  "timestampMs": 2540,
+  "confidence": null
+ },
+ {
+  "text": " Around",
+  "startMs": 3722,
+  "endMs": 4191,
+  "timestampMs": 3957,
+  "confidence": null
+ },
+ {
+  "text": " 1450,",
+  "startMs": 4191,
+  "endMs": 5053,
+  "timestampMs": 4622,
+  "confidence": null
+ },
+ {
+  "text": " Johannes",
+  "startMs": 5053,
+  "endMs": 5475,
+  "timestampMs": 5264,
+  "confidence": null
+ },
+ {
+  "text": " Gutenberg",
+  "startMs": 5475,
+  "endMs": 6145,
+  "timestampMs": 5810,
+  "confidence": null
+ },
+ {
+  "text": " built",
+  "startMs": 6145,
+  "endMs": 6413,
+  "timestampMs": 6279,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 6413,
+  "endMs": 6503,
+  "timestampMs": 6458,
+  "confidence": null
+ },
+ {
+  "text": " printing",
+  "startMs": 6503,
+  "endMs": 6902,
+  "timestampMs": 6696,
+  "confidence": null
+ },
+ {
+  "text": " press",
+  "startMs": 6902,
+  "endMs": 7476,
+  "timestampMs": 7189,
+  "confidence": null
+ },
+ {
+  "text": " with",
+  "startMs": 7476,
+  "endMs": 7840,
+  "timestampMs": 7658,
+  "confidence": null
+ },
+ {
+  "text": " movable",
+  "startMs": 7840,
+  "endMs": 8472,
+  "timestampMs": 8156,
+  "confidence": null
+ },
+ {
+  "text": " metal",
+  "startMs": 8472,
+  "endMs": 9152,
+  "timestampMs": 8812,
+  "confidence": null
+ },
+ {
+  "text": " type",
+  "startMs": 9152,
+  "endMs": 9296,
+  "timestampMs": 9224,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 9296,
+  "endMs": 9478,
+  "timestampMs": 9387,
+  "confidence": null
+ },
+ {
+  "text": " Germany.",
+  "startMs": 9478,
+  "endMs": 10340,
+  "timestampMs": 9909,
+  "confidence": null
+ },
+ {
+  "text": " Before",
+  "startMs": 11140,
+  "endMs": 11553,
+  "timestampMs": 11347,
+  "confidence": null
+ },
+ {
+  "text": " that,",
+  "startMs": 11553,
+  "endMs": 12092,
+  "timestampMs": 11823,
+  "confidence": null
+ },
+ {
+  "text": " most",
+  "startMs": 12092,
+  "endMs": 12236,
+  "timestampMs": 12164,
+  "confidence": null
+ },
+ {
+  "text": " books",
+  "startMs": 12236,
+  "endMs": 12586,
+  "timestampMs": 12411,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 12586,
+  "endMs": 12712,
+  "timestampMs": 12649,
+  "confidence": null
+ },
+ {
+  "text": " Europe",
+  "startMs": 12712,
+  "endMs": 13215,
+  "timestampMs": 12964,
+  "confidence": null
+ },
+ {
+  "text": " were",
+  "startMs": 13215,
+  "endMs": 13386,
+  "timestampMs": 13301,
+  "confidence": null
+ },
+ {
+  "text": " copied",
+  "startMs": 13386,
+  "endMs": 13790,
+  "timestampMs": 13588,
+  "confidence": null
+ },
+ {
+  "text": " by",
+  "startMs": 13790,
+  "endMs": 13925,
+  "timestampMs": 13858,
+  "confidence": null
+ },
+ {
+  "text": " hand.",
+  "startMs": 13925,
+  "endMs": 14446,
+  "timestampMs": 14186,
+  "confidence": null
+ },
+ {
+  "text": " One",
+  "startMs": 14806,
+  "endMs": 15004,
+  "timestampMs": 14905,
+  "confidence": null
+ },
+ {
+  "text": " book",
+  "startMs": 15004,
+  "endMs": 15267,
+  "timestampMs": 15136,
+  "confidence": null
+ },
+ {
+  "text": " could",
+  "startMs": 15267,
+  "endMs": 15595,
+  "timestampMs": 15431,
+  "confidence": null
+ },
+ {
+  "text": " take",
+  "startMs": 15595,
+  "endMs": 15867,
+  "timestampMs": 15731,
+  "confidence": null
+ },
+ {
+  "text": " months.",
+  "startMs": 15867,
+  "endMs": 16483,
+  "timestampMs": 16175,
+  "confidence": null
+ },
+ {
+  "text": " After",
+  "startMs": 16843,
+  "endMs": 17129,
+  "timestampMs": 16986,
+  "confidence": null
+ },
+ {
+  "text": " it,",
+  "startMs": 17129,
+  "endMs": 17484,
+  "timestampMs": 17307,
+  "confidence": null
+ },
+ {
+  "text": " books",
+  "startMs": 17484,
+  "endMs": 17680,
+  "timestampMs": 17582,
+  "confidence": null
+ },
+ {
+  "text": " could",
+  "startMs": 17680,
+  "endMs": 17928,
+  "timestampMs": 17804,
+  "confidence": null
+ },
+ {
+  "text": " be",
+  "startMs": 17928,
+  "endMs": 18041,
+  "timestampMs": 17985,
+  "confidence": null
+ },
+ {
+  "text": " printed",
+  "startMs": 18041,
+  "endMs": 18441,
+  "timestampMs": 18241,
+  "confidence": null
+ },
+ {
+  "text": " by",
+  "startMs": 18441,
+  "endMs": 18554,
+  "timestampMs": 18498,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 18554,
+  "endMs": 18712,
+  "timestampMs": 18633,
+  "confidence": null
+ },
+ {
+  "text": " hundreds.",
+  "startMs": 18712,
+  "endMs": 19375,
+  "timestampMs": 19044,
+  "confidence": null
+ },
+ {
+  "text": " Ideas",
+  "startMs": 20175,
+  "endMs": 20614,
+  "timestampMs": 20395,
+  "confidence": null
+ },
+ {
+  "text": " spread",
+  "startMs": 20614,
+  "endMs": 21144,
+  "timestampMs": 20879,
+  "confidence": null
+ },
+ {
+  "text": " fast:",
+  "startMs": 21144,
+  "endMs": 21590,
+  "timestampMs": 21367,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 21910,
+  "endMs": 22000,
+  "timestampMs": 21955,
+  "confidence": null
+ },
+ {
+  "text": " Reformation,",
+  "startMs": 22000,
+  "endMs": 23011,
+  "timestampMs": 22506,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 23011,
+  "endMs": 23101,
+  "timestampMs": 23056,
+  "confidence": null
+ },
+ {
+  "text": " Scientific",
+  "startMs": 23101,
+  "endMs": 23909,
+  "timestampMs": 23505,
+  "confidence": null
+ },
+ {
+  "text": " Revolution,",
+  "startMs": 23909,
+  "endMs": 24841,
+  "timestampMs": 24375,
+  "confidence": null
+ },
+ {
+  "text": " newspapers,",
+  "startMs": 24841,
+  "endMs": 25459,
+  "timestampMs": 25150,
+  "confidence": null
+ },
+ {
+  "text": " schools.",
+  "startMs": 25459,
+  "endMs": 25998,
+  "timestampMs": 25729,
+  "confidence": null
+ },
+ {
+  "text": " Now",
+  "startMs": 26798,
+  "endMs": 27369,
+  "timestampMs": 27084,
+  "confidence": null
+ },
+ {
+  "text": " *erase*",
+  "startMs": 27369,
+  "endMs": 27459,
+  "timestampMs": 27414,
+  "confidence": null
+ },
+ {
+  "text": " it.",
+  "startMs": 27459,
+  "endMs": 27952,
+  "timestampMs": 27696,
+  "confidence": null
+ },
+ {
+  "text": " Knowledge",
+  "startMs": 28752,
+  "endMs": 29582,
+  "timestampMs": 29167,
+  "confidence": null
+ },
+ {
+  "text": " stays",
+  "startMs": 29582,
+  "endMs": 30071,
+  "timestampMs": 29827,
+  "confidence": null
+ },
+ {
+  "text": " rare",
+  "startMs": 30071,
+  "endMs": 30476,
+  "timestampMs": 30274,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 30476,
+  "endMs": 30781,
+  "timestampMs": 30629,
+  "confidence": null
+ },
+ {
+  "text": " expensive,",
+  "startMs": 30781,
+  "endMs": 31610,
+  "timestampMs": 31196,
+  "confidence": null
+ },
+ {
+  "text": " controlled",
+  "startMs": 31610,
+  "endMs": 31905,
+  "timestampMs": 31758,
+  "confidence": null
+ },
+ {
+  "text": " by",
+  "startMs": 31905,
+  "endMs": 32053,
+  "timestampMs": 31979,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 32053,
+  "endMs": 32200,
+  "timestampMs": 32127,
+  "confidence": null
+ },
+ {
+  "text": " few",
+  "startMs": 32200,
+  "endMs": 32569,
+  "timestampMs": 32385,
+  "confidence": null
+ },
+ {
+  "text": " who",
+  "startMs": 32569,
+  "endMs": 32735,
+  "timestampMs": 32652,
+  "confidence": null
+ },
+ {
+  "text": " can",
+  "startMs": 32735,
+  "endMs": 32864,
+  "timestampMs": 32800,
+  "confidence": null
+ },
+ {
+  "text": " afford",
+  "startMs": 32864,
+  "endMs": 33233,
+  "timestampMs": 33049,
+  "confidence": null
+ },
+ {
+  "text": " copies.",
+  "startMs": 33233,
+  "endMs": 33675,
+  "timestampMs": 33454,
+  "confidence": null
+ },
+ {
+  "text": " Most",
+  "startMs": 34475,
+  "endMs": 34742,
+  "timestampMs": 34609,
+  "confidence": null
+ },
+ {
+  "text": " people",
+  "startMs": 34742,
+  "endMs": 35277,
+  "timestampMs": 35010,
+  "confidence": null
+ },
+ {
+  "text": " likely",
+  "startMs": 35277,
+  "endMs": 35536,
+  "timestampMs": 35407,
+  "confidence": null
+ },
+ {
+  "text": " stay",
+  "startMs": 35536,
+  "endMs": 35901,
+  "timestampMs": 35719,
+  "confidence": null
+ },
+ {
+  "text": " unable",
+  "startMs": 35901,
+  "endMs": 36200,
+  "timestampMs": 36051,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 36200,
+  "endMs": 36330,
+  "timestampMs": 36265,
+  "confidence": null
+ },
+ {
+  "text": " read",
+  "startMs": 36330,
+  "endMs": 36597,
+  "timestampMs": 36464,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 36597,
+  "endMs": 36792,
+  "timestampMs": 36695,
+  "confidence": null
+ },
+ {
+  "text": " centuries",
+  "startMs": 36792,
+  "endMs": 37391,
+  "timestampMs": 37092,
+  "confidence": null
+ },
+ {
+  "text": " longer.",
+  "startMs": 37391,
+  "endMs": 38031,
+  "timestampMs": 37711,
+  "confidence": null
+ },
+ {
+  "text": " Science,",
+  "startMs": 38831,
+  "endMs": 39680,
+  "timestampMs": 39256,
+  "confidence": null
+ },
+ {
+  "text": " democracy,",
+  "startMs": 39680,
+  "endMs": 40529,
+  "timestampMs": 40105,
+  "confidence": null
+ },
+ {
+  "text": " even",
+  "startMs": 40529,
+  "endMs": 40774,
+  "timestampMs": 40652,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 40774,
+  "endMs": 40944,
+  "timestampMs": 40859,
+  "confidence": null
+ },
+ {
+  "text": " internet",
+  "startMs": 40944,
+  "endMs": 41444,
+  "timestampMs": 41194,
+  "confidence": null
+ },
+ {
+  "text": " might",
+  "startMs": 41444,
+  "endMs": 41755,
+  "timestampMs": 41600,
+  "confidence": null
+ },
+ {
+  "text": " arrive",
+  "startMs": 41755,
+  "endMs": 42123,
+  "timestampMs": 41939,
+  "confidence": null
+ },
+ {
+  "text": " hundreds",
+  "startMs": 42123,
+  "endMs": 42614,
+  "timestampMs": 42369,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 42614,
+  "endMs": 42737,
+  "timestampMs": 42676,
+  "confidence": null
+ },
+ {
+  "text": " years",
+  "startMs": 42737,
+  "endMs": 43039,
+  "timestampMs": 42888,
+  "confidence": null
+ },
+ {
+  "text": " later,",
+  "startMs": 43039,
+  "endMs": 43501,
+  "timestampMs": 43270,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 43501,
+  "endMs": 43623,
+  "timestampMs": 43562,
+  "confidence": null
+ },
+ {
+  "text": " at",
+  "startMs": 43623,
+  "endMs": 43727,
+  "timestampMs": 43675,
+  "confidence": null
+ },
+ {
+  "text": " all.",
+  "startMs": 43727,
+  "endMs": 44152,
+  "timestampMs": 43940,
+  "confidence": null
+ },
+ {
+  "text": " Which",
+  "startMs": 44952,
+  "endMs": 45042,
+  "timestampMs": 44997,
+  "confidence": null
+ },
+ {
+  "text": " invention",
+  "startMs": 45042,
+  "endMs": 45694,
+  "timestampMs": 45357,
+  "confidence": null
+ },
+ {
+  "text": " changed",
+  "startMs": 45694,
+  "endMs": 46220,
+  "timestampMs": 45957,
+  "confidence": null
+ },
+ {
+  "text": " history",
+  "startMs": 46220,
+  "endMs": 46746,
+  "timestampMs": 46483,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 46746,
+  "endMs": 46971,
+  "timestampMs": 46859,
+  "confidence": null
+ },
+ {
+  "text": " most?",
+  "startMs": 46971,
+  "endMs": 47722,
+  "timestampMs": 47347,
+  "confidence": null
+ },
+ {
+  "text": " Comment",
+  "startMs": 48242,
+  "endMs": 48544,
+  "timestampMs": 48393,
+  "confidence": null
+ },
+ {
+  "text": " below.",
+  "startMs": 48544,
+  "endMs": 49283,
+  "timestampMs": 48914,
+  "confidence": null
+ }
+]
