@@ -5,6 +5,7 @@ import { Flame, Part, Prop, Sphere } from "../characters/Costume";
 import { extruded, lathe, roundedBox, ToonMaterial } from "../look";
 import { Dinosaur, Mammal } from "../creatures";
 import { useSet } from "./context";
+import { SHIP_ITEMS } from "./ships";
 
 // Reusable diorama dressing. Origins sit on the ground (y = 0). Colours come from the set's era palette
 // unless overridden. Keep everything toy-like: rounded, chunky, outlined.
@@ -1076,6 +1077,7 @@ export const DRESSING_ITEMS = {
   Outrigger,
   Sign,
   Aeolipile,
+  ...SHIP_ITEMS,
   Factory,
   ScrollRack,
   Orrery,

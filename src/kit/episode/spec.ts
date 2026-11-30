@@ -64,6 +64,8 @@ export type EffectsSpec = {
   /** Asteroid strike at `at` s. On GLOBE it hits the front of the globe (turn `geo.view` to the impact site).
    *  `miss: true` flies past instead; `miss: "whatif"` hits on the REAL side of a split and misses on the WHAT IF side. */
   asteroid?: { at?: number; target?: [number, number, number]; from?: [number, number, number]; size?: number; miss?: boolean | "whatif" };
+  /** Camera shakes at these seconds (pair with an "impact" SFX). */
+  shake?: number[];
   /** Impact winter: ash drifts down and the sky darkens from `from` s. */
   ashfall?: { from?: number; amount?: number };
   /** `flanks: true` splits it into two groups left and right that frame the action instead of covering it. */
@@ -100,6 +102,8 @@ export type DressingSpec = {
   species?: string;
   anim?: { pose: string; at?: number }[];
   seed?: string;
+  /** Extra props for the item (e.g. a Liner's { "speed": 0.8, "turnAt": 1.2, "turn": 25, "sinkFrom": 1 }). Items also get `sceneT`. */
+  params?: Record<string, number | string | boolean>;
   /** Only on one side of the timeline split ("real" = before / left side, "whatif" = after / right side). */
   only?: "real" | "whatif";
 };
@@ -119,7 +123,7 @@ export type SceneSpec = {
   transition?: "cut" | "ripple";
   characters?: CharacterSpec[];
   /** Ship style for this scene's port ships, fleets and route icons ("junk" = Chinese treasure junks). */
-  ships?: "galleon" | "junk";
+  ships?: "galleon" | "junk" | "none";
   /** Extra set pieces for this scene only. */
   dressing?: DressingSpec[];
   effects?: EffectsSpec;

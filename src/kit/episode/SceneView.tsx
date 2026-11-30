@@ -145,7 +145,7 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
   const ash = fx.ashfall ? interpolate(frame, [ashFrom, ashFrom + 75], [0, fx.ashfall.amount ?? 1], { ...clamp, easing: Easing.inOut(Easing.quad) }) : 0;
 
   return (
-    <Shake impacts={impact >= 0 && !miss ? [impact] : []} strength={1.3}>
+    <Shake impacts={[...(impact >= 0 && !miss ? [impact] : []), ...(fx.shake ?? []).map((s) => Math.round(s * fps))]} strength={1.3}>
       <SetScene
         set={scene.set}
         era={scene.era}
@@ -201,7 +201,7 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
           if (remain !== undefined) anim = { ...anim, remain };
           if (d.glow !== undefined) anim = { ...anim, glow: d.glow };
           const shutters = d.closeAt !== undefined ? interpolate(frame, [d.closeAt * fps, d.closeAt * fps + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) }) : undefined;
-          const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} {...anim} />;
+          const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} sceneT={frame / fps} {...(d.params ?? {})} {...anim} />;
           if (vf < 0) return <group key={`dr${i}`}>{item}</group>;
           return (
             <group key={`dr${i}`}>

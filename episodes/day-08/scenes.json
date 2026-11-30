@@ -1,0 +1,587 @@
+{
+  "title": "What If the Titanic Missed the Iceberg?",
+  "voice": "bm_george",
+  "names": [
+    "Titanic",
+    "New",
+    "York",
+    "April"
+  ],
+  "thumbnail": {
+    "left": {
+      "preset": "sailor",
+      "set": "OCEAN",
+      "timeOfDay": "day",
+      "expression": "shocked",
+      "action": "point",
+      "heading": -15
+    },
+    "right": {
+      "preset": "sailor",
+      "set": "OCEAN",
+      "timeOfDay": "day",
+      "expression": "laughing",
+      "action": "cheer",
+      "heading": 15
+    },
+    "text": "IT MISSED.",
+    "badge": "1912"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "music": "epic_tense",
+      "narration": "One iceberg. 2,200{twenty-two-hundred} people. Seconds to turn. What if the Titanic missed?",
+      "sfx": [
+        {
+          "name": "ship_horn",
+          "at": 0.1
+        }
+      ],
+      "effects": {
+        "yearStamp": {
+          "text": "2,200",
+          "subtitle": "people on board",
+          "at": 1.45,
+          "hold": 1.8
+        }
+      },
+      "dressing": [
+        {
+          "item": "Liner",
+          "at": [
+            -3.0,
+            0.06,
+            -0.8
+          ],
+          "params": {
+            "speed": 0.35
+          }
+        },
+        {
+          "item": "Iceberg",
+          "at": [
+            3.0,
+            0.06,
+            -1.3
+          ],
+          "h": 2.2
+        }
+      ]
+    },
+    {
+      "id": "lookout",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "close",
+      "move": "push",
+      "narration": "April 1912. The lookouts spotted the iceberg too late. The ship scraped along it and started flooding.",
+      "sfx": [
+        {
+          "name": "bell",
+          "at": 1.6
+        }
+      ],
+      "dressing": [
+        {
+          "item": "CrowsNest",
+          "at": [
+            0,
+            0.2,
+            0.55
+          ],
+          "params": {
+            "ringAt": 1.6
+          }
+        },
+        {
+          "item": "Iceberg",
+          "at": [
+            1.8,
+            0.06,
+            -3.4
+          ],
+          "h": 2.4
+        }
+      ],
+      "characters": [
+        {
+          "preset": "sailor",
+          "mark": [
+            0,
+            0.3,
+            0.55
+          ],
+          "expression": "focused",
+          "actions": [
+            {
+              "action": "look_around"
+            },
+            {
+              "action": "point",
+              "at": 1.3,
+              "params": {
+                "dir": "side",
+                "hand": "left"
+              },
+              "expression": "shocked"
+            },
+            {
+              "action": "idle",
+              "at": 4.2,
+              "expression": "scared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sinking",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "musicDrop": true,
+      "music": "sad_strings",
+      "narration": "There were only enough lifeboats for about half the people on board. More than 1,500{fifteen-hundred} died.",
+      "effects": {
+        "yearStamp": {
+          "text": "1912",
+          "subtitle": "RMS Titanic",
+          "at": 0.3
+        }
+      },
+      "dressing": [
+        {
+          "item": "Liner",
+          "at": [
+            -0.6,
+            0.06,
+            -1.5
+          ],
+          "rotation": -8,
+          "params": {
+            "sinkFrom": 0.2,
+            "sinkDur": 9,
+            "smoke": false
+          }
+        },
+        {
+          "item": "Iceberg",
+          "at": [
+            3.1,
+            0.06,
+            -2.4
+          ],
+          "h": 2.0
+        },
+        {
+          "item": "Lifeboat",
+          "at": [
+            -2.1,
+            0.06,
+            1.3
+          ],
+          "rotation": 15,
+          "params": {
+            "people": 2
+          },
+          "seed": "lb1"
+        },
+        {
+          "item": "Lifeboat",
+          "at": [
+            1.4,
+            0.06,
+            1.6
+          ],
+          "rotation": -20,
+          "params": {
+            "people": 3
+          },
+          "seed": "lb2"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "orbitRight",
+      "narration": "But imagine it turns just a little *faster*.",
+      "dressing": [
+        {
+          "item": "Iceberg",
+          "at": [
+            2.5,
+            0.06,
+            -0.5
+          ],
+          "h": 2.1
+        },
+        {
+          "item": "Liner",
+          "at": [
+            -4.2,
+            0.06,
+            -1.0
+          ],
+          "only": "real",
+          "params": {
+            "speed": 1.6,
+            "turnAt": 0.6,
+            "turn": 8,
+            "hitAt": 1.15
+          }
+        },
+        {
+          "item": "Liner",
+          "at": [
+            -4.2,
+            0.06,
+            -1.0
+          ],
+          "only": "whatif",
+          "params": {
+            "speed": 1.6,
+            "turnAt": 0.3,
+            "turn": 32,
+            "turnDur": 1.1
+          }
+        }
+      ],
+      "effects": {
+        "timelineSplit": {
+          "takeoverAt": 1.9
+        }
+      }
+    },
+    {
+      "id": "new-york",
+      "set": "PORT",
+      "era": "modern",
+      "ships": "none",
+      "timeOfDay": "day",
+      "camera": "wide",
+      "move": "push",
+      "music": "triumphant",
+      "narration": "The Titanic arrives in New York. Headlines call it the unsinkable ship, and everyone believes it.",
+      "sfx": [
+        {
+          "name": "fanfare",
+          "at": 0.2
+        },
+        {
+          "name": "ship_horn",
+          "at": 0.5
+        }
+      ],
+      "dressing": [
+        {
+          "item": "Liner",
+          "at": [
+            -0.4,
+            0.16,
+            -3.0
+          ],
+          "scale": 0.95
+        },
+        {
+          "item": "Sign",
+          "text": "UNSINKABLE!",
+          "style": "wood",
+          "at": [
+            2.35,
+            0.07,
+            -0.6
+          ],
+          "rotation": -25,
+          "height": 1.9,
+          "scale": 1.1
+        }
+      ],
+      "characters": [
+        {
+          "preset": "inventor",
+          "mark": [
+            -1.4,
+            0.07,
+            1.4
+          ],
+          "heading": 15,
+          "expression": "happy",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "cheer",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "preset": "news_anchor",
+          "mark": [
+            0.1,
+            0.07,
+            1.8
+          ],
+          "heading": 0,
+          "props": {
+            "right": "scroll"
+          },
+          "expression": "proud",
+          "actions": [
+            {
+              "action": "read_scroll"
+            }
+          ]
+        },
+        {
+          "preset": "sailor",
+          "mark": [
+            1.3,
+            0.07,
+            1.5
+          ],
+          "heading": -15,
+          "expression": "laughing",
+          "actions": [
+            {
+              "action": "wave",
+              "at": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-twist",
+      "set": "WORKSHOP",
+      "era": "ageOfSail",
+      "camera": "medium",
+      "move": "push",
+      "music": "mysterious",
+      "narration": "Here's the twist. After the real sinking, the world created new sea safety rules: enough lifeboats for everyone, and radios on watch 24 hours a day.",
+      "dressing": [
+        {
+          "item": "Table",
+          "at": [
+            0.9,
+            0,
+            -0.45
+          ],
+          "scale": 0.85
+        },
+        {
+          "item": "Sign",
+          "text": "MORE LIFEBOATS?",
+          "style": "wood",
+          "at": [
+            0.9,
+            0.66,
+            -0.5
+          ],
+          "scale": 1.0,
+          "params": {
+            "posts": false
+          }
+        }
+      ],
+      "characters": [
+        {
+          "preset": "explorer",
+          "mark": [
+            -0.7,
+            0,
+            0.45
+          ],
+          "heading": 30,
+          "props": {
+            "right": "none"
+          },
+          "expression": "smirk",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "shake_head",
+              "at": 1.4,
+              "expression": "smirk"
+            },
+            {
+              "action": "shrug",
+              "at": 4.0,
+              "expression": "smirk"
+            },
+            {
+              "action": "point",
+              "at": 7.0,
+              "params": {
+                "dir": "forward"
+              },
+              "expression": "thinking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bigger-disaster",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "music": "epic_tense",
+      "narration": "Without the Titanic, those rules might have come later, after an even bigger disaster.",
+      "sfx": [
+        {
+          "name": "impact",
+          "at": 2.3
+        },
+        {
+          "name": "rumble",
+          "at": 2.4
+        }
+      ],
+      "effects": {
+        "shake": [
+          2.3
+        ]
+      },
+      "dressing": [
+        {
+          "item": "Iceberg",
+          "at": [
+            2.6,
+            0.06,
+            -1.1
+          ],
+          "h": 2.5
+        },
+        {
+          "item": "Liner",
+          "at": [
+            -4.6,
+            0.06,
+            -1.2
+          ],
+          "scale": 1.12,
+          "params": {
+            "speed": 1.4,
+            "hitAt": 2.3,
+            "sinkFrom": 3.0,
+            "sinkDur": 8,
+            "funnels": 5,
+            "lifeboats": 4,
+            "hull": "#2a3a5a",
+            "funnel": "#c0392b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safer-seas",
+      "set": "OCEAN",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "transition": "ripple",
+      "music": "triumphant",
+      "narration": "The Titanic's sinking may have saved more lives than it took.",
+      "dressing": [
+        {
+          "item": "Skyscraper",
+          "at": [
+            -2.8,
+            0.06,
+            -3.4
+          ],
+          "h": 4.6
+        },
+        {
+          "item": "Skyscraper",
+          "at": [
+            -0.8,
+            0.06,
+            -3.9
+          ],
+          "h": 6.0
+        },
+        {
+          "item": "Skyscraper",
+          "at": [
+            1.6,
+            0.06,
+            -3.6
+          ],
+          "h": 5.0
+        },
+        {
+          "item": "CruiseShip",
+          "at": [
+            -0.2,
+            0.06,
+            -0.6
+          ],
+          "params": {
+            "speed": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "set": "PORT",
+      "ships": "none",
+      "timeOfDay": "night",
+      "camera": "close",
+      "move": "push",
+      "narration": "Would you have boarded the Titanic? Comment below.",
+      "tail": 1.8,
+      "sfx": [
+        {
+          "name": "hit",
+          "at": 4.0
+        }
+      ],
+      "characters": [
+        {
+          "preset": "sailor",
+          "mark": [
+            -0.55,
+            0.07,
+            1.3
+          ],
+          "expression": "thinking",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "shrug",
+              "at": 1.0,
+              "expression": "thinking"
+            },
+            {
+              "action": "point",
+              "at": 2.6,
+              "params": {
+                "dir": "forward",
+                "hand": "left"
+              },
+              "expression": "smirk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

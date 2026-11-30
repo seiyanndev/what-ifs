@@ -248,6 +248,33 @@ const OldCity: React.FC = () => (
   </group>
 );
 
+/** Open sea: the round diorama base is all water (for ships, icebergs, lifeboats). */
+const Ocean: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <group>
+      <DioramaBase ground="sand" seed="oc" rimColor="#4f6f86" />
+      <group position={[0, 0.06, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <circleGeometry args={[BASE_R + 0.05, 64]} />
+          <ToonMaterial color="#3f86b0" emissive="#1f5f8a" emissiveIntensity={0.2 + 0.03 * Math.sin(frame / 11)} rim={0} />
+        </mesh>
+        {Array.from({ length: 12 }, (_, i) => {
+          const t = ((frame / 85 + random(`oc${i}`)) % 1 + 1) % 1;
+          const a = random(`oca${i}`) * Math.PI * 2;
+          const r = 0.6 + random(`ocr${i}`) * (BASE_R - 1.2);
+          return (
+            <mesh key={i} position={[Math.cos(a) * r, 0.01, Math.sin(a) * r]} rotation={[-Math.PI / 2, 0, 0]} scale={0.25 + t * 0.6}>
+              <ringGeometry args={[0.9, 1, 28]} />
+              <meshBasicMaterial color="#e6f6fb" transparent opacity={(1 - t) * 0.45} />
+            </mesh>
+          );
+        })}
+      </group>
+    </group>
+  );
+};
+
 const JunglePrehistoric: React.FC = () => (
   <group>
     <DioramaBase ground="grass" seed="jp" rimColor="#6b5a4a" />
@@ -375,6 +402,7 @@ export type SetName =
   | "WORKSHOP"
   | "MODERN_CITY"
   | "OLD_CITY"
+  | "OCEAN"
   | "JUNGLE_PREHISTORIC"
   | "BEACH"
   | "TROPICAL_VILLAGE";
@@ -415,6 +443,7 @@ export const SETS: Record<SetName, SetInfo> = {
   MEDIEVAL_VILLAGE: { label: "Medieval village", component: MedievalVillage, era: "medieval", timeOfDay: "dawn", floorY: 0, marks: { ...OUTDOOR_MARKS(0), well: [-1.3, 0, 1.5], market: [1.9, 0, 1.8] }, camera: { target: [0, 1.0, -0.6], wide: 30, medium: 19, close: 9 } },
   WORKSHOP: { label: "Workshop", component: Workshop, era: "modern", timeOfDay: "day", interior: true, floorY: 0, marks: { ...OUTDOOR_MARKS(0), bench: [1.3, 0, -1.7], machine: [-1.9, 0, -1.6], anvil: [1.6, 0, 1.1] }, camera: { target: [0, 1.2, -0.7], wide: 27, medium: 18, close: 8.5 } },
   MODERN_CITY: { label: "Modern city", component: ModernCity, era: "modern", timeOfDay: "night", floorY: 0.08, marks: { center: [0, 0.08, 2.4], left: [-1.6, 0.08, 2.5], right: [1.6, 0.08, 2.5], street: [0.5, 0.0, 0.9], back: [0, 0.0, -0.4] }, camera: { target: [0, 1.6, -0.6], wide: 30, medium: 19, close: 9 } },
+  OCEAN: { label: "Open sea", component: Ocean, era: "ageOfSail", timeOfDay: "night", floorY: 0.06, marks: { ...OUTDOOR_MARKS(0.06) }, camera: { target: [0, 1.0, -0.4], wide: 30, medium: 19, close: 9 } },
   OLD_CITY: { label: "Old city", component: OldCity, era: "ageOfSail", timeOfDay: "sunset", floorY: 0.07, marks: { ...OUTDOOR_MARKS(0.07), street: [0, 0.07, 0.2] }, camera: { target: [0, 1.3, -0.6], wide: 30, medium: 19, close: 9 } },
   JUNGLE_PREHISTORIC: { label: "Prehistoric jungle", component: JunglePrehistoric, era: "ancient", timeOfDay: "day", floorY: 0, marks: { ...OUTDOOR_MARKS(0), pond: [1.9, 0, 2.0] }, camera: { target: [0, 1.2, -0.6], wide: 30, medium: 19, close: 9 } },
   TROPICAL_VILLAGE: { label: "Tropical village", component: TropicalVillage, era: "ageOfSail", timeOfDay: "day", floorY: 0, marks: { center: [0, 0, 1.9], left: [-1.4, 0, 2.2], right: [1.5, 0, 2.3], front: [0, 0, 3.0], hutLeft: [-2.0, 0, 1.7], hutRight: [2.1, 0, 1.9], shore: [0.4, 0, 0.3] }, camera: { target: [0, 1.0, -0.2], wide: 30, medium: 19, close: 9 } },

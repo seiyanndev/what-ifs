@@ -1,0 +1,898 @@
+[
+ {
+  "text": "One",
+  "startMs": 68,
+  "endMs": 308,
+  "timestampMs": 188,
+  "confidence": null
+ },
+ {
+  "text": " iceberg.",
+  "startMs": 308,
+  "endMs": 1248,
+  "timestampMs": 778,
+  "confidence": null
+ },
+ {
+  "text": " 2,200",
+  "startMs": 1608,
+  "endMs": 2438,
+  "timestampMs": 2023,
+  "confidence": null
+ },
+ {
+  "text": " people.",
+  "startMs": 2438,
+  "endMs": 3267,
+  "timestampMs": 2853,
+  "confidence": null
+ },
+ {
+  "text": " Seconds",
+  "startMs": 3627,
+  "endMs": 4054,
+  "timestampMs": 3841,
+  "confidence": null
+ },
+ {
+  "text": " to",
+  "startMs": 4054,
+  "endMs": 4210,
+  "timestampMs": 4132,
+  "confidence": null
+ },
+ {
+  "text": " turn.",
+  "startMs": 4210,
+  "endMs": 4870,
+  "timestampMs": 4540,
+  "confidence": null
+ },
+ {
+  "text": " What",
+  "startMs": 5230,
+  "endMs": 5389,
+  "timestampMs": 5310,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 5389,
+  "endMs": 5548,
+  "timestampMs": 5469,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 5548,
+  "endMs": 5809,
+  "timestampMs": 5679,
+  "confidence": null
+ },
+ {
+  "text": " Titanic",
+  "startMs": 5809,
+  "endMs": 6354,
+  "timestampMs": 6082,
+  "confidence": null
+ },
+ {
+  "text": " missed?",
+  "startMs": 6354,
+  "endMs": 7068,
+  "timestampMs": 6711,
+  "confidence": null
+ },
+ {
+  "text": " April",
+  "startMs": 7868,
+  "endMs": 8699,
+  "timestampMs": 8284,
+  "confidence": null
+ },
+ {
+  "text": " 1912.",
+  "startMs": 8699,
+  "endMs": 9465,
+  "timestampMs": 9082,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 9825,
+  "endMs": 10014,
+  "timestampMs": 9920,
+  "confidence": null
+ },
+ {
+  "text": " lookouts",
+  "startMs": 10014,
+  "endMs": 10532,
+  "timestampMs": 10273,
+  "confidence": null
+ },
+ {
+  "text": " spotted",
+  "startMs": 10532,
+  "endMs": 10961,
+  "timestampMs": 10747,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 10961,
+  "endMs": 11113,
+  "timestampMs": 11037,
+  "confidence": null
+ },
+ {
+  "text": " iceberg",
+  "startMs": 11113,
+  "endMs": 11542,
+  "timestampMs": 11328,
+  "confidence": null
+ },
+ {
+  "text": " too",
+  "startMs": 11542,
+  "endMs": 11725,
+  "timestampMs": 11634,
+  "confidence": null
+ },
+ {
+  "text": " late.",
+  "startMs": 11725,
+  "endMs": 12293,
+  "timestampMs": 12009,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 12653,
+  "endMs": 12743,
+  "timestampMs": 12698,
+  "confidence": null
+ },
+ {
+  "text": " ship",
+  "startMs": 12743,
+  "endMs": 12926,
+  "timestampMs": 12825,
+  "confidence": null
+ },
+ {
+  "text": " scraped",
+  "startMs": 12926,
+  "endMs": 13376,
+  "timestampMs": 13151,
+  "confidence": null
+ },
+ {
+  "text": " along",
+  "startMs": 13376,
+  "endMs": 13605,
+  "timestampMs": 13491,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 13605,
+  "endMs": 14063,
+  "timestampMs": 13834,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 14063,
+  "endMs": 14153,
+  "timestampMs": 14108,
+  "confidence": null
+ },
+ {
+  "text": " started",
+  "startMs": 14153,
+  "endMs": 14627,
+  "timestampMs": 14381,
+  "confidence": null
+ },
+ {
+  "text": " flooding.",
+  "startMs": 14627,
+  "endMs": 15376,
+  "timestampMs": 15002,
+  "confidence": null
+ },
+ {
+  "text": " There",
+  "startMs": 16176,
+  "endMs": 16619,
+  "timestampMs": 16398,
+  "confidence": null
+ },
+ {
+  "text": " were",
+  "startMs": 16619,
+  "endMs": 16732,
+  "timestampMs": 16676,
+  "confidence": null
+ },
+ {
+  "text": " only",
+  "startMs": 16732,
+  "endMs": 16981,
+  "timestampMs": 16857,
+  "confidence": null
+ },
+ {
+  "text": " enough",
+  "startMs": 16981,
+  "endMs": 17352,
+  "timestampMs": 17167,
+  "confidence": null
+ },
+ {
+  "text": " lifeboats",
+  "startMs": 17352,
+  "endMs": 17972,
+  "timestampMs": 17662,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 17972,
+  "endMs": 18093,
+  "timestampMs": 18033,
+  "confidence": null
+ },
+ {
+  "text": " about",
+  "startMs": 18093,
+  "endMs": 18399,
+  "timestampMs": 18246,
+  "confidence": null
+ },
+ {
+  "text": " half",
+  "startMs": 18399,
+  "endMs": 18761,
+  "timestampMs": 18580,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 18761,
+  "endMs": 18851,
+  "timestampMs": 18806,
+  "confidence": null
+ },
+ {
+  "text": " people",
+  "startMs": 18851,
+  "endMs": 19204,
+  "timestampMs": 19027,
+  "confidence": null
+ },
+ {
+  "text": " on",
+  "startMs": 19204,
+  "endMs": 19325,
+  "timestampMs": 19265,
+  "confidence": null
+ },
+ {
+  "text": " board.",
+  "startMs": 19325,
+  "endMs": 19977,
+  "timestampMs": 19651,
+  "confidence": null
+ },
+ {
+  "text": " More",
+  "startMs": 20337,
+  "endMs": 20509,
+  "timestampMs": 20423,
+  "confidence": null
+ },
+ {
+  "text": " than",
+  "startMs": 20509,
+  "endMs": 20726,
+  "timestampMs": 20618,
+  "confidence": null
+ },
+ {
+  "text": " 1,500",
+  "startMs": 20726,
+  "endMs": 21541,
+  "timestampMs": 21134,
+  "confidence": null
+ },
+ {
+  "text": " died.",
+  "startMs": 21541,
+  "endMs": 22355,
+  "timestampMs": 21948,
+  "confidence": null
+ },
+ {
+  "text": " But",
+  "startMs": 23155,
+  "endMs": 23245,
+  "timestampMs": 23200,
+  "confidence": null
+ },
+ {
+  "text": " imagine",
+  "startMs": 23245,
+  "endMs": 23734,
+  "timestampMs": 23487,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 23734,
+  "endMs": 23927,
+  "timestampMs": 23831,
+  "confidence": null
+ },
+ {
+  "text": " turns",
+  "startMs": 23927,
+  "endMs": 24313,
+  "timestampMs": 24120,
+  "confidence": null
+ },
+ {
+  "text": " just",
+  "startMs": 24313,
+  "endMs": 24645,
+  "timestampMs": 24479,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 24645,
+  "endMs": 24735,
+  "timestampMs": 24690,
+  "confidence": null
+ },
+ {
+  "text": " little",
+  "startMs": 24735,
+  "endMs": 25216,
+  "timestampMs": 24969,
+  "confidence": null
+ },
+ {
+  "text": " *faster*.",
+  "startMs": 25216,
+  "endMs": 25911,
+  "timestampMs": 25564,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 26711,
+  "endMs": 26961,
+  "timestampMs": 26836,
+  "confidence": null
+ },
+ {
+  "text": " Titanic",
+  "startMs": 26961,
+  "endMs": 27548,
+  "timestampMs": 27255,
+  "confidence": null
+ },
+ {
+  "text": " arrives",
+  "startMs": 27548,
+  "endMs": 28134,
+  "timestampMs": 27841,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 28134,
+  "endMs": 28298,
+  "timestampMs": 28216,
+  "confidence": null
+ },
+ {
+  "text": " New",
+  "startMs": 28298,
+  "endMs": 28548,
+  "timestampMs": 28423,
+  "confidence": null
+ },
+ {
+  "text": " York.",
+  "startMs": 28548,
+  "endMs": 29092,
+  "timestampMs": 28820,
+  "confidence": null
+ },
+ {
+  "text": " Headlines",
+  "startMs": 29452,
+  "endMs": 30000,
+  "timestampMs": 29726,
+  "confidence": null
+ },
+ {
+  "text": " call",
+  "startMs": 30000,
+  "endMs": 30353,
+  "timestampMs": 30177,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 30353,
+  "endMs": 30443,
+  "timestampMs": 30398,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 30443,
+  "endMs": 30707,
+  "timestampMs": 30566,
+  "confidence": null
+ },
+ {
+  "text": " unsinkable",
+  "startMs": 30707,
+  "endMs": 31502,
+  "timestampMs": 31105,
+  "confidence": null
+ },
+ {
+  "text": " ship,",
+  "startMs": 31502,
+  "endMs": 31608,
+  "timestampMs": 31555,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 31608,
+  "endMs": 31723,
+  "timestampMs": 31666,
+  "confidence": null
+ },
+ {
+  "text": " everyone",
+  "startMs": 31723,
+  "endMs": 32049,
+  "timestampMs": 31886,
+  "confidence": null
+ },
+ {
+  "text": " believes",
+  "startMs": 32049,
+  "endMs": 32845,
+  "timestampMs": 32447,
+  "confidence": null
+ },
+ {
+  "text": " it.",
+  "startMs": 32845,
+  "endMs": 33428,
+  "timestampMs": 33137,
+  "confidence": null
+ },
+ {
+  "text": " Here's",
+  "startMs": 34228,
+  "endMs": 34622,
+  "timestampMs": 34425,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 34622,
+  "endMs": 34840,
+  "timestampMs": 34731,
+  "confidence": null
+ },
+ {
+  "text": " twist.",
+  "startMs": 34840,
+  "endMs": 35371,
+  "timestampMs": 35106,
+  "confidence": null
+ },
+ {
+  "text": " After",
+  "startMs": 35731,
+  "endMs": 36064,
+  "timestampMs": 35898,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 36064,
+  "endMs": 36260,
+  "timestampMs": 36162,
+  "confidence": null
+ },
+ {
+  "text": " real",
+  "startMs": 36260,
+  "endMs": 36525,
+  "timestampMs": 36393,
+  "confidence": null
+ },
+ {
+  "text": " sinking,",
+  "startMs": 36525,
+  "endMs": 37113,
+  "timestampMs": 36819,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 37113,
+  "endMs": 37309,
+  "timestampMs": 37211,
+  "confidence": null
+ },
+ {
+  "text": " world",
+  "startMs": 37309,
+  "endMs": 37642,
+  "timestampMs": 37476,
+  "confidence": null
+ },
+ {
+  "text": " created",
+  "startMs": 37642,
+  "endMs": 38103,
+  "timestampMs": 37873,
+  "confidence": null
+ },
+ {
+  "text": " new",
+  "startMs": 38103,
+  "endMs": 38299,
+  "timestampMs": 38201,
+  "confidence": null
+ },
+ {
+  "text": " sea",
+  "startMs": 38299,
+  "endMs": 38495,
+  "timestampMs": 38397,
+  "confidence": null
+ },
+ {
+  "text": " safety",
+  "startMs": 38495,
+  "endMs": 38897,
+  "timestampMs": 38696,
+  "confidence": null
+ },
+ {
+  "text": " rules:",
+  "startMs": 38897,
+  "endMs": 39681,
+  "timestampMs": 39289,
+  "confidence": null
+ },
+ {
+  "text": " enough",
+  "startMs": 40001,
+  "endMs": 40091,
+  "timestampMs": 40046,
+  "confidence": null
+ },
+ {
+  "text": " lifeboats",
+  "startMs": 40091,
+  "endMs": 40699,
+  "timestampMs": 40391,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 40699,
+  "endMs": 40982,
+  "timestampMs": 40841,
+  "confidence": null
+ },
+ {
+  "text": " everyone,",
+  "startMs": 40982,
+  "endMs": 41892,
+  "timestampMs": 41437,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 41892,
+  "endMs": 42175,
+  "timestampMs": 42034,
+  "confidence": null
+ },
+ {
+  "text": " radios",
+  "startMs": 42175,
+  "endMs": 42741,
+  "timestampMs": 42458,
+  "confidence": null
+ },
+ {
+  "text": " on",
+  "startMs": 42741,
+  "endMs": 42923,
+  "timestampMs": 42832,
+  "confidence": null
+ },
+ {
+  "text": " watch",
+  "startMs": 42923,
+  "endMs": 43398,
+  "timestampMs": 43161,
+  "confidence": null
+ },
+ {
+  "text": " 24",
+  "startMs": 43398,
+  "endMs": 44025,
+  "timestampMs": 43712,
+  "confidence": null
+ },
+ {
+  "text": " hours",
+  "startMs": 44025,
+  "endMs": 44439,
+  "timestampMs": 44232,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 44439,
+  "endMs": 44529,
+  "timestampMs": 44484,
+  "confidence": null
+ },
+ {
+  "text": " day.",
+  "startMs": 44529,
+  "endMs": 44854,
+  "timestampMs": 44687,
+  "confidence": null
+ },
+ {
+  "text": " Without",
+  "startMs": 45654,
+  "endMs": 45836,
+  "timestampMs": 45745,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 45836,
+  "endMs": 46081,
+  "timestampMs": 45959,
+  "confidence": null
+ },
+ {
+  "text": " Titanic,",
+  "startMs": 46081,
+  "endMs": 46899,
+  "timestampMs": 46490,
+  "confidence": null
+ },
+ {
+  "text": " those",
+  "startMs": 46899,
+  "endMs": 47063,
+  "timestampMs": 46981,
+  "confidence": null
+ },
+ {
+  "text": " rules",
+  "startMs": 47063,
+  "endMs": 47363,
+  "timestampMs": 47213,
+  "confidence": null
+ },
+ {
+  "text": " might",
+  "startMs": 47363,
+  "endMs": 47663,
+  "timestampMs": 47513,
+  "confidence": null
+ },
+ {
+  "text": " have",
+  "startMs": 47663,
+  "endMs": 47900,
+  "timestampMs": 47782,
+  "confidence": null
+ },
+ {
+  "text": " come",
+  "startMs": 47900,
+  "endMs": 48136,
+  "timestampMs": 48018,
+  "confidence": null
+ },
+ {
+  "text": " later,",
+  "startMs": 48136,
+  "endMs": 48718,
+  "timestampMs": 48427,
+  "confidence": null
+ },
+ {
+  "text": " after",
+  "startMs": 48718,
+  "endMs": 48936,
+  "timestampMs": 48827,
+  "confidence": null
+ },
+ {
+  "text": " an",
+  "startMs": 48936,
+  "endMs": 49118,
+  "timestampMs": 49027,
+  "confidence": null
+ },
+ {
+  "text": " even",
+  "startMs": 49118,
+  "endMs": 49491,
+  "timestampMs": 49305,
+  "confidence": null
+ },
+ {
+  "text": " bigger",
+  "startMs": 49491,
+  "endMs": 50055,
+  "timestampMs": 49773,
+  "confidence": null
+ },
+ {
+  "text": " disaster.",
+  "startMs": 50055,
+  "endMs": 50873,
+  "timestampMs": 50464,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 51673,
+  "endMs": 51864,
+  "timestampMs": 51769,
+  "confidence": null
+ },
+ {
+  "text": " Titanic's",
+  "startMs": 51864,
+  "endMs": 52456,
+  "timestampMs": 52160,
+  "confidence": null
+ },
+ {
+  "text": " sinking",
+  "startMs": 52456,
+  "endMs": 52926,
+  "timestampMs": 52691,
+  "confidence": null
+ },
+ {
+  "text": " may",
+  "startMs": 52926,
+  "endMs": 53109,
+  "timestampMs": 53018,
+  "confidence": null
+ },
+ {
+  "text": " have",
+  "startMs": 53109,
+  "endMs": 53370,
+  "timestampMs": 53240,
+  "confidence": null
+ },
+ {
+  "text": " saved",
+  "startMs": 53370,
+  "endMs": 53691,
+  "timestampMs": 53531,
+  "confidence": null
+ },
+ {
+  "text": " more",
+  "startMs": 53691,
+  "endMs": 53953,
+  "timestampMs": 53822,
+  "confidence": null
+ },
+ {
+  "text": " lives",
+  "startMs": 53953,
+  "endMs": 54327,
+  "timestampMs": 54140,
+  "confidence": null
+ },
+ {
+  "text": " than",
+  "startMs": 54327,
+  "endMs": 54562,
+  "timestampMs": 54445,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 54562,
+  "endMs": 54927,
+  "timestampMs": 54745,
+  "confidence": null
+ },
+ {
+  "text": " took.",
+  "startMs": 54927,
+  "endMs": 55171,
+  "timestampMs": 55049,
+  "confidence": null
+ },
+ {
+  "text": " Would",
+  "startMs": 55971,
+  "endMs": 56305,
+  "timestampMs": 56138,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 56305,
+  "endMs": 56505,
+  "timestampMs": 56405,
+  "confidence": null
+ },
+ {
+  "text": " have",
+  "startMs": 56505,
+  "endMs": 56772,
+  "timestampMs": 56639,
+  "confidence": null
+ },
+ {
+  "text": " boarded",
+  "startMs": 56772,
+  "endMs": 57247,
+  "timestampMs": 57010,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 57247,
+  "endMs": 57448,
+  "timestampMs": 57348,
+  "confidence": null
+ },
+ {
+  "text": " Titanic?",
+  "startMs": 57448,
+  "endMs": 58115,
+  "timestampMs": 57782,
+  "confidence": null
+ },
+ {
+  "text": " Comment",
+  "startMs": 58635,
+  "endMs": 59224,
+  "timestampMs": 58930,
+  "confidence": null
+ },
+ {
+  "text": " below.",
+  "startMs": 59224,
+  "endMs": 59677,
+  "timestampMs": 59451,
+  "confidence": null
+ }
+]

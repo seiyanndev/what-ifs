@@ -74,6 +74,20 @@ export const PRESETS = {
       props: { right: { type: "scroll" } },
     },
   }),
+  sailor: p({
+    label: "Sailor",
+    era: "ageOfSail",
+    shape: BODY_TYPES.standard,
+    skin: 2,
+    expression: "focused",
+    costume: {
+      outfit: { type: "explorerCoat", colors: { main: "#2a3550", second: "#1e2436", trim: "#c9962e" } },
+      headwear: { type: "beret", color: "#1e2436" },
+      hair: { style: "short", color: HAIR_COLORS.brown },
+      props: { right: { type: "telescope" } },
+    },
+    note: "Early-1900s merchant seaman / lookout (navy coat, cap). Generic, not a specific person.",
+  }),
   ancient_student: p({
     label: "Ancient Student",
     era: "ancient",

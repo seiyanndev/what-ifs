@@ -425,6 +425,29 @@ const SFX = {
     reverb(b, 0.4, 1.5, 0.4);
     return b;
   },
+  /** Ship's bell: three urgent clangs (bronze partials). */
+  bell: () => {
+    const b = buf(3.2);
+    [0, 0.42, 0.84].forEach((t0) => bell(b, t0, 79, { decay: 1.1, partials: [1, 2.0, 2.76, 3.5, 5.4], amps: [1, 0.55, 0.45, 0.25, 0.15], gain: 0.32, len: 2.2 }));
+    reverb(b, 0.3, 1.2, 0.4);
+    return b;
+  },
+  /** Ship's horn: a deep, breathy steam whistle chord that swells and holds. */
+  ship_horn: () => {
+    const b = buf(4.2);
+    const nz = noiseGen(601);
+    const lp = new Biquad("lp", 900, 0.8);
+    [43, 50, 55].forEach((n, i) =>
+      add(b, 0, 3.6, (t) => {
+        const env = Math.min(1, t / 0.35) * Math.min(1, (3.6 - t) / 0.6);
+        const f = midi(n) * (1 + 0.004 * Math.sin(TAU * 4.5 * t));
+        return (saw(f * t) * 0.6 + tri(f * 1.003 * t) * 0.4) * env * 0.22;
+      }, (i - 1) * 0.3),
+    );
+    add(b, 0, 3.6, (t) => lp.run(nz()) * Math.min(1, t / 0.3) * Math.min(1, (3.6 - t) / 0.6) * 0.15);
+    reverb(b, 0.45, 1.6, 0.4);
+    return b;
+  },
   /** Dinosaur roar: a pitch-falling growl (saw + formant-filtered noise) with a throaty rattle and a big room. */
   roar: () => {
     const b = buf(2.6);

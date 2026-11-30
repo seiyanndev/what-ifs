@@ -97,13 +97,15 @@ export const Pin: React.FC<{ position: THREE.Vector3; up?: THREE.Vector3; color?
 // ---------------------------------------------------------------------------
 // Toy ship & army token (route icons; the ship is reused by PORT / SHIP_FLEET)
 // ---------------------------------------------------------------------------
-export type ShipStyle = "galleon" | "junk";
+export type ShipStyle = "galleon" | "junk" | "none";
 /** Default ship style for everything inside (set by SetScene `ships`): ports, fleets and route icons follow it. */
 export const ShipStyleContext = createContext<ShipStyle>("galleon");
 
 export const ToyShip: React.FC<{ scale?: number; sail?: string; hull?: string; flag?: string; bob?: boolean; seed?: number; style?: ShipStyle }> = (props) => {
   const ctx = useContext(ShipStyleContext);
-  return (props.style ?? ctx) === "junk" ? <ToyJunk {...props} /> : <ToyGalleon {...props} />;
+  const st = props.style ?? ctx;
+  if (st === "none") return null;
+  return st === "junk" ? <ToyJunk {...props} /> : <ToyGalleon {...props} />;
 };
 
 /**
