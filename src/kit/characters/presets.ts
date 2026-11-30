@@ -74,6 +74,19 @@ export const PRESETS = {
       props: { right: { type: "scroll" } },
     },
   }),
+  ancient_student: p({
+    label: "Ancient Student",
+    era: "ancient",
+    shape: BODY_TYPES.kid,
+    skin: 4,
+    expression: "wonder",
+    costume: {
+      outfit: { type: "peasantTunic", colors: { main: "#f1e6cc", second: "#c9b48a", trim: "#3f6f9a" } },
+      hair: { style: "curly", color: HAIR_COLORS.darkBrown },
+      props: { right: { type: "scroll" } },
+    },
+    note: "Generic pupil in a short tunic (crowds of learners, schools, libraries).",
+  }),
   monk: p({
     label: "Monk",
     era: "medieval",

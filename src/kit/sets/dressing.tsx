@@ -908,6 +908,135 @@ export const RockSpire: React.FC<At & { h?: number; seed?: string; color?: strin
   );
 };
 
+/** Ancient scroll rack: pigeonhole cubbies with rolled scrolls. `glow` (0..1) makes the scroll ends shine gold;
+ *  `remain` (0..1) is how many scrolls are left (they disappear one by one in a seeded order — slow decline). */
+export const ScrollRack: React.FC<At & { w?: number; h?: number; glow?: number; remain?: number; seed?: string }> = ({ w = 2.2, h = 2.4, glow = 0, remain = 1, seed = "sr", ...p }) => {
+  const frame = useCurrentFrame();
+  const wood = "#8a5a36";
+  const cols = Math.max(3, Math.round(w / 0.36));
+  const rows = Math.max(3, Math.round(h / 0.36));
+  const cw = (w - 0.12) / cols;
+  const ch = (h - 0.12) / rows;
+  const paper = ["#f1e2bf", "#e8d4a8", "#f6ead0"];
+  return (
+    <G {...p}>
+      <Part geometry={roundedBox(w, h, 0.42, 0.04)} position={[0, h / 2, -0.06]} color={wood} ink="set" />
+      {Array.from({ length: rows * cols }, (_, k) => {
+        const r = Math.floor(k / cols);
+        const c = k % cols;
+        const x = -w / 2 + 0.06 + cw * (c + 0.5);
+        const y = 0.06 + ch * (r + 0.5);
+        const keep = random(`${seed}-k${k}`) < remain;
+        const n = 2 + Math.floor(random(`${seed}-n${k}`) * 3);
+        const pulse = glow > 0 ? glow * (0.55 + 0.45 * Math.sin(frame / 9 + k * 1.7)) : 0;
+        return (
+          <group key={k} position={[x, y, 0.16]}>
+            {/* dark cubby */}
+            <mesh position={[0, 0, -0.005]}>
+              <planeGeometry args={[cw * 0.84, ch * 0.84]} />
+              <meshBasicMaterial color="#3a2418" />
+            </mesh>
+            {keep
+              ? Array.from({ length: n }, (_, j) => {
+                  const ox = ((j % 2) - 0.5) * cw * 0.32 + (random(`${seed}-x${k}${j}`) - 0.5) * 0.04;
+                  const oy = (Math.floor(j / 2) - 0.4) * ch * 0.3;
+                  return (
+                    <mesh key={j} position={[ox, oy, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
+                      <cylinderGeometry args={[cw * 0.15, cw * 0.15, 0.06, 12]} />
+                      <ToonMaterial color={paper[(k + j) % 3]} emissive={pulse > 0 ? "#ffcf5a" : undefined} emissiveIntensity={pulse} rim={0.2} />
+                    </mesh>
+                  );
+                })
+              : null}
+          </group>
+        );
+      })}
+      {glow > 0.01 ? <pointLight position={[0, h * 0.55, 0.9]} intensity={2.5 * glow} distance={4} color="#ffd27a" /> : null}
+    </G>
+  );
+};
+
+/** Brass armillary orrery: tilted rings around a glowing sun with orbiting planets (frame-driven). */
+export const Orrery: React.FC<At> = (p) => {
+  const frame = useCurrentFrame();
+  const brass = "#c9962e";
+  const t = frame / 30;
+  return (
+    <G {...p}>
+      <Part geometry={lathe("orrery-stand", [[0.32, 0], [0.3, 0.06], [0.1, 0.14], [0.06, 0.7], [0.1, 0.78], [0, 0.8]], 18)} color="#7a4d2e" ink="prop" />
+      <group position={[0, 1.2, 0]}>
+        <mesh>
+          <sphereGeometry args={[0.14, 18, 14]} />
+          <ToonMaterial color="#ffcf5a" emissive="#ffb03a" emissiveIntensity={0.9} rim={0} />
+        </mesh>
+        {[
+          [0.32, 0.35, 0.05, "#5fa8d9", 1.6],
+          [0.48, -0.25, 0.07, "#c96a3a", 1.0],
+          [0.62, 0.5, 0.05, "#e8d08a", 0.6],
+        ].map(([r, tilt, pr, col, sp], i) => (
+          <group key={i} rotation={[Number(tilt), 0, Number(tilt) * 0.5]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[Number(r), 0.012, 8, 48]} />
+              <ToonMaterial color={brass} />
+            </mesh>
+            <group rotation={[0, t * Number(sp) + i * 2, 0]}>
+              <mesh position={[Number(r), 0, 0]}>
+                <sphereGeometry args={[Number(pr), 14, 10]} />
+                <ToonMaterial color={String(col)} />
+              </mesh>
+            </group>
+          </group>
+        ))}
+        {/* outer meridian ring */}
+        <mesh rotation={[0, t * 0.2, 0.3]}>
+          <torusGeometry args={[0.78, 0.018, 8, 56]} />
+          <ToonMaterial color={brass} />
+        </mesh>
+      </group>
+      <Part geo={<cylinderGeometry args={[0.025, 0.025, 0.5, 8]} />} position={[0, 0.95, 0]} color={brass} ink={false} />
+    </G>
+  );
+};
+
+/** Futuristic library tower inspired by the Pharos lighthouse: stacked drums with glowing scroll bands and a beacon. */
+export const LibraryTower: React.FC<At & { h?: number }> = ({ h = 6, ...p }) => {
+  const frame = useCurrentFrame();
+  const { night } = useSet();
+  const tiers = [
+    [1.25, h * 0.38, "#e9e2d2"],
+    [0.95, h * 0.3, "#dcd3c0"],
+    [0.68, h * 0.2, "#efe8da"],
+  ] as const;
+  let y = 0;
+  const beacon = 0.75 + 0.25 * Math.sin(frame / 8);
+  return (
+    <G {...p}>
+      {tiers.map(([r, th, c], i) => {
+        const y0 = y;
+        y += th;
+        return (
+          <group key={i} position={[0, y0, 0]}>
+            <Part geo={<cylinderGeometry args={[r * 0.92, r, th, 28]} />} position={[0, th / 2, 0]} color={c} ink="set" />
+            {/* glowing scroll band: a ring of bright windows */}
+            {[0.35, 0.7].map((u) => (
+              <mesh key={u} position={[0, th * u, 0]}>
+                <cylinderGeometry args={[r * (0.98 - u * 0.08) + 0.012, r * (0.98 - u * 0.08) + 0.012, 0.1, 28, 1, true]} />
+                <meshBasicMaterial color={night ? "#ffd27a" : "#5fd3e6"} />
+              </mesh>
+            ))}
+            <Part geometry={roundedBox(r * 2.1, 0.08, r * 2.1, 0.03)} position={[0, th, 0]} color="#c9962e" ink={false} />
+          </group>
+        );
+      })}
+      <mesh position={[0, y + 0.3, 0]}>
+        <sphereGeometry args={[0.32, 18, 14]} />
+        <meshBasicMaterial color="#ffe9a8" transparent opacity={beacon} />
+      </mesh>
+      <pointLight position={[0, y + 0.4, 0.6]} intensity={night ? 6 : 2} distance={8} color="#ffd27a" />
+    </G>
+  );
+};
+
 /** Name → component registry so episodes can place any dressing item by name ("dressing" in scenes.json). */
 export const DRESSING_ITEMS = {
   Column,
@@ -948,6 +1077,9 @@ export const DRESSING_ITEMS = {
   Sign,
   Aeolipile,
   Factory,
+  ScrollRack,
+  Orrery,
+  LibraryTower,
   RockSpire,
   Dinosaur,
   Mammal,

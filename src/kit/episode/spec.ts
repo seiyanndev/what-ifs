@@ -91,6 +91,9 @@ export type DressingSpec = {
   h?: number;
   /** House: open its window shutters, then swing them closed at this second. */
   closeAt?: number;
+  /** ScrollRack: glow 0..1, and `fade: { from, to, remain }` thins the scrolls out over time (slow decline). */
+  glow?: number;
+  fade?: { from?: number; to?: number; remain?: number };
   /** Vanish in a puff of smoke at this second (shrinks away with a dust burst). */
   vanishAt?: number;
   /** Creatures (Dinosaur, Mammal): species ("trex" | "raptor" | "sauropod") and a pose timeline. */

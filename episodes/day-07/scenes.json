@@ -1,0 +1,733 @@
+{
+  "title": "What if the Library of Alexandria survived?",
+  "voice": "bm_george",
+  "names": [
+    "Library",
+    "Alexandria",
+    "Egypt"
+  ],
+  "thumbnail": {
+    "left": {
+      "preset": "scholar_greek",
+      "set": "LIBRARY",
+      "timeOfDay": "day",
+      "expression": "sad",
+      "action": "shake_head",
+      "heading": -15
+    },
+    "right": {
+      "preset": "scholar_greek",
+      "set": "LIBRARY",
+      "timeOfDay": "day",
+      "expression": "laughing",
+      "action": "cheer",
+      "heading": 15
+    },
+    "text": "Library survives?",
+    "badge": "~300 BC"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "set": "LIBRARY",
+      "era": "ancient",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "narration": "What if the Library of Alexandria survived?",
+      "titleCard": true,
+      "music": "mysterious",
+      "sfx": [
+        {
+          "name": "choir",
+          "at": 0.0
+        }
+      ],
+      "dressing": [
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "glow": 0.9,
+          "seed": "r1"
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "glow": 0.9,
+          "seed": "r2"
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            -3.45,
+            0,
+            -0.6
+          ],
+          "rotation": 90,
+          "w": 2.8,
+          "h": 2.8,
+          "glow": 0.9,
+          "seed": "r3"
+        }
+      ],
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            -0.6,
+            0,
+            -0.6
+          ],
+          "heading": 15,
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "look_up",
+              "at": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founded",
+      "set": "ANCIENT_CITY",
+      "timeOfDay": "day",
+      "camera": "medium",
+      "move": "push",
+      "music": "triumphant",
+      "narration": "Founded in Egypt around 300 BC, it was one of the greatest centers of knowledge in the ancient world.",
+      "effects": {
+        "yearStamp": {
+          "text": "~300 BC",
+          "subtitle": "Library of Alexandria",
+          "at": 0.3
+        }
+      },
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            -1.7,
+            0.07,
+            0.9
+          ],
+          "props": {
+            "right": "scroll",
+            "left": "scroll"
+          },
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "walk",
+              "params": {
+                "speed": 0.55
+              },
+              "heading": 90
+            },
+            {
+              "action": "idle",
+              "at": 2.8,
+              "heading": 10
+            },
+            {
+              "action": "read_scroll",
+              "at": 3.4,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slow-decline",
+      "set": "LIBRARY",
+      "era": "ancient",
+      "timeOfDay": "night",
+      "camera": "medium",
+      "move": "push",
+      "music": "sad_strings",
+      "narration": "Most people think it burned in one night. Historians say it actually declined slowly over centuries, through fires, wars and lost funding.",
+      "effects": {
+        "fire": {
+          "mark": [
+            2.1,
+            0,
+            -1.7
+          ],
+          "scale": 1.1
+        }
+      },
+      "dressing": [
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "seed": "r1",
+          "fade": {
+            "from": 2.5,
+            "remain": 0.12
+          }
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "seed": "r2",
+          "fade": {
+            "from": 2.5,
+            "remain": 0.12
+          }
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            -3.45,
+            0,
+            -0.6
+          ],
+          "rotation": 90,
+          "w": 2.8,
+          "h": 2.8,
+          "seed": "r3",
+          "fade": {
+            "from": 2.5,
+            "remain": 0.12
+          }
+        }
+      ],
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            -0.5,
+            0,
+            0.3
+          ],
+          "heading": 10,
+          "expression": "sad",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "look_around",
+              "at": 2.6
+            },
+            {
+              "action": "shake_head",
+              "at": 6.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "set": "LIBRARY",
+      "era": "ancient",
+      "timeOfDay": "night",
+      "camera": "medium",
+      "move": "orbitRight",
+      "narration": "But what if it *never* declined?",
+      "dressing": [
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "seed": "r1",
+          "only": "real",
+          "fade": {
+            "from": 0,
+            "to": 0.05,
+            "remain": 0.12
+          }
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "seed": "r2",
+          "only": "real",
+          "fade": {
+            "from": 0,
+            "to": 0.05,
+            "remain": 0.12
+          }
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "seed": "r1",
+          "only": "whatif",
+          "glow": 0.9
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "seed": "r2",
+          "only": "whatif",
+          "glow": 0.9
+        }
+      ],
+      "effects": {
+        "timelineSplit": {
+          "takeoverAt": 1.7,
+          "whatIfCharacters": [
+            {
+              "preset": "scholar_greek",
+              "mark": [
+                -0.5,
+                0,
+                0.3
+              ],
+              "expression": "happy",
+              "actions": [
+                {
+                  "action": "idle"
+                },
+                {
+                  "action": "cheer",
+                  "at": 0.4
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            -0.5,
+            0,
+            0.3
+          ],
+          "expression": "sad",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "shake_head",
+              "at": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-works",
+      "set": "LIBRARY",
+      "era": "ancient",
+      "timeOfDay": "night",
+      "camera": "medium",
+      "move": "push",
+      "music": "triumphant",
+      "narration": "Countless lost works by ancient writers and scientists might still exist today.",
+      "dressing": [
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "glow": 0.7,
+          "seed": "r1"
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "glow": 0.7,
+          "seed": "r2"
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            -3.45,
+            0,
+            -0.6
+          ],
+          "rotation": 90,
+          "w": 2.8,
+          "h": 2.8,
+          "glow": 0.7,
+          "seed": "r3"
+        }
+      ],
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            1.55,
+            0,
+            0.35
+          ],
+          "heading": -55,
+          "expression": "happy",
+          "actions": [
+            {
+              "action": "read_scroll"
+            }
+          ]
+        },
+        {
+          "preset": "ancient_student",
+          "mark": [
+            -1.15,
+            0,
+            0.85
+          ],
+          "heading": 70,
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "sit"
+            }
+          ]
+        },
+        {
+          "preset": "ancient_student",
+          "mark": [
+            -0.25,
+            0,
+            1.05
+          ],
+          "heading": 80,
+          "expression": "happy",
+          "actions": [
+            {
+              "action": "sit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "set": "WORKSHOP",
+      "era": "ancient",
+      "camera": "medium",
+      "move": "push",
+      "narration": "Ancient ideas in astronomy, math and engineering could have been built on, instead of rediscovered centuries later.",
+      "dressing": [
+        {
+          "item": "Table",
+          "at": [
+            0.85,
+            0,
+            -0.45
+          ],
+          "scale": 0.85
+        },
+        {
+          "item": "Orrery",
+          "at": [
+            0.85,
+            0.68,
+            -0.45
+          ],
+          "scale": 1.25
+        }
+      ],
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": [
+            -0.7,
+            0,
+            0.45
+          ],
+          "heading": 40,
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "point",
+              "at": 0.8,
+              "params": {
+                "dir": "forward"
+              },
+              "expression": "happy"
+            },
+            {
+              "action": "celebrate_jump",
+              "at": 5.0,
+              "params": {
+                "height": 0.35
+              },
+              "expression": "laughing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head-start",
+      "set": "GLOBE",
+      "era": "ancient",
+      "narration": "Some people imagine science getting a head start of hundreds of years, though nobody can know for sure.",
+      "geo": {
+        "view": [
+          5,
+          28
+        ],
+        "viewTo": [
+          29.9,
+          31.2
+        ],
+        "fills": [
+          {
+            "countries": [
+              "Egypt",
+              "Libya",
+              "Sudan",
+              "Israel",
+              "Jordan",
+              "Lebanon",
+              "Syria",
+              "Turkey",
+              "Greece",
+              "Cyprus",
+              "Italy",
+              "Tunisia",
+              "Saudi Arabia",
+              "Iraq",
+              "Iran",
+              "Algeria",
+              "Spain",
+              "France"
+            ],
+            "color": "#f2b134",
+            "from": 0.8,
+            "to": 5.5,
+            "pulse": true,
+            "origin": [
+              29.9,
+              31.2
+            ]
+          }
+        ],
+        "pins": [
+          {
+            "at": [
+              29.9,
+              31.2
+            ],
+            "at_time": 0.5,
+            "color": "#d8a531"
+          }
+        ],
+        "labels": [
+          {
+            "at": [
+              29.9,
+              27.5
+            ],
+            "text": "Alexandria",
+            "style": "city",
+            "from": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "future-alexandria",
+      "set": "MODERN_CITY",
+      "timeOfDay": "night",
+      "camera": "wide",
+      "move": "push",
+      "transition": "ripple",
+      "music": "mysterious",
+      "sfx": [
+        {
+          "name": "synth_horn",
+          "at": 0.4
+        }
+      ],
+      "narration": "Today, Alexandria might be the world's capital of knowledge.",
+      "dressing": [
+        {
+          "item": "LibraryTower",
+          "at": [
+            0.2,
+            0.08,
+            -1.6
+          ],
+          "h": 6.5
+        },
+        {
+          "item": "Sign",
+          "text": "ALEXANDRIA",
+          "style": "neon",
+          "color": "#5fd3e6",
+          "at": [
+            0.2,
+            0.08,
+            0.2
+          ],
+          "height": 1.9,
+          "scale": 1.1
+        }
+      ],
+      "characters": [
+        {
+          "preset": "modern_kid",
+          "mark": [
+            -1.0,
+            0.08,
+            1.7
+          ],
+          "heading": 20,
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "look_up",
+              "at": 0.6
+            }
+          ]
+        },
+        {
+          "preset": "modern_adult",
+          "mark": [
+            1.0,
+            0.08,
+            1.7
+          ],
+          "heading": -20,
+          "props": {
+            "right": "book"
+          },
+          "expression": "happy",
+          "actions": [
+            {
+              "action": "read_scroll"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "set": "LIBRARY",
+      "era": "ancient",
+      "timeOfDay": "night",
+      "camera": "close",
+      "move": "push",
+      "narration": "What lost knowledge would you want back? Comment below.",
+      "tail": 1.8,
+      "sfx": [
+        {
+          "name": "hit",
+          "at": 4.0
+        }
+      ],
+      "dressing": [
+        {
+          "item": "ScrollRack",
+          "at": [
+            -2.2,
+            0,
+            -2.85
+          ],
+          "w": 2.6,
+          "h": 3.0,
+          "glow": 0.8,
+          "seed": "r1"
+        },
+        {
+          "item": "ScrollRack",
+          "at": [
+            1.0,
+            0,
+            -2.85
+          ],
+          "w": 1.6,
+          "h": 2.4,
+          "glow": 0.8,
+          "seed": "r2"
+        }
+      ],
+      "characters": [
+        {
+          "preset": "scholar_greek",
+          "mark": "center",
+          "expression": "wonder",
+          "actions": [
+            {
+              "action": "idle"
+            },
+            {
+              "action": "shrug",
+              "at": 1.4,
+              "expression": "thinking"
+            },
+            {
+              "action": "point",
+              "at": 2.8,
+              "params": {
+                "dir": "forward"
+              },
+              "expression": "smirk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

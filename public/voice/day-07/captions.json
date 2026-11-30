@@ -1,0 +1,835 @@
+[
+ {
+  "text": "What",
+  "startMs": 69,
+  "endMs": 298,
+  "timestampMs": 184,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 298,
+  "endMs": 460,
+  "timestampMs": 379,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 460,
+  "endMs": 698,
+  "timestampMs": 579,
+  "confidence": null
+ },
+ {
+  "text": " Library",
+  "startMs": 698,
+  "endMs": 1337,
+  "timestampMs": 1018,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 1337,
+  "endMs": 1427,
+  "timestampMs": 1382,
+  "confidence": null
+ },
+ {
+  "text": " Alexandria",
+  "startMs": 1427,
+  "endMs": 2261,
+  "timestampMs": 1842,
+  "confidence": null
+ },
+ {
+  "text": " survived?",
+  "startMs": 2261,
+  "endMs": 3119,
+  "timestampMs": 2690,
+  "confidence": null
+ },
+ {
+  "text": " Founded",
+  "startMs": 3919,
+  "endMs": 4638,
+  "timestampMs": 4279,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 4638,
+  "endMs": 4839,
+  "timestampMs": 4739,
+  "confidence": null
+ },
+ {
+  "text": " Egypt",
+  "startMs": 4839,
+  "endMs": 5357,
+  "timestampMs": 5098,
+  "confidence": null
+ },
+ {
+  "text": " around",
+  "startMs": 5357,
+  "endMs": 5980,
+  "timestampMs": 5669,
+  "confidence": null
+ },
+ {
+  "text": " 300",
+  "startMs": 5980,
+  "endMs": 6842,
+  "timestampMs": 6411,
+  "confidence": null
+ },
+ {
+  "text": " BC,",
+  "startMs": 6842,
+  "endMs": 6967,
+  "timestampMs": 6905,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 6967,
+  "endMs": 7057,
+  "timestampMs": 7012,
+  "confidence": null
+ },
+ {
+  "text": " was",
+  "startMs": 7057,
+  "endMs": 7197,
+  "timestampMs": 7121,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 7197,
+  "endMs": 7350,
+  "timestampMs": 7274,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 7350,
+  "endMs": 7440,
+  "timestampMs": 7395,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 7440,
+  "endMs": 7580,
+  "timestampMs": 7504,
+  "confidence": null
+ },
+ {
+  "text": " greatest",
+  "startMs": 7580,
+  "endMs": 8040,
+  "timestampMs": 7810,
+  "confidence": null
+ },
+ {
+  "text": " centers",
+  "startMs": 8040,
+  "endMs": 8501,
+  "timestampMs": 8271,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 8501,
+  "endMs": 8591,
+  "timestampMs": 8546,
+  "confidence": null
+ },
+ {
+  "text": " knowledge",
+  "startMs": 8591,
+  "endMs": 9363,
+  "timestampMs": 8970,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 9363,
+  "endMs": 9453,
+  "timestampMs": 9408,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 9453,
+  "endMs": 9632,
+  "timestampMs": 9536,
+  "confidence": null
+ },
+ {
+  "text": " ancient",
+  "startMs": 9632,
+  "endMs": 10015,
+  "timestampMs": 9824,
+  "confidence": null
+ },
+ {
+  "text": " world.",
+  "startMs": 10015,
+  "endMs": 10878,
+  "timestampMs": 10447,
+  "confidence": null
+ },
+ {
+  "text": " Most",
+  "startMs": 11678,
+  "endMs": 11938,
+  "timestampMs": 11808,
+  "confidence": null
+ },
+ {
+  "text": " people",
+  "startMs": 11938,
+  "endMs": 12375,
+  "timestampMs": 12157,
+  "confidence": null
+ },
+ {
+  "text": " think",
+  "startMs": 12375,
+  "endMs": 12644,
+  "timestampMs": 12510,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 12644,
+  "endMs": 12770,
+  "timestampMs": 12707,
+  "confidence": null
+ },
+ {
+  "text": " burned",
+  "startMs": 12770,
+  "endMs": 13157,
+  "timestampMs": 12964,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 13157,
+  "endMs": 13283,
+  "timestampMs": 13220,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 13283,
+  "endMs": 13477,
+  "timestampMs": 13380,
+  "confidence": null
+ },
+ {
+  "text": " night.",
+  "startMs": 13477,
+  "endMs": 14149,
+  "timestampMs": 13813,
+  "confidence": null
+ },
+ {
+  "text": " Historians",
+  "startMs": 14509,
+  "endMs": 15109,
+  "timestampMs": 14809,
+  "confidence": null
+ },
+ {
+  "text": " say",
+  "startMs": 15109,
+  "endMs": 15332,
+  "timestampMs": 15221,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 15332,
+  "endMs": 15505,
+  "timestampMs": 15419,
+  "confidence": null
+ },
+ {
+  "text": " actually",
+  "startMs": 15505,
+  "endMs": 15830,
+  "timestampMs": 15668,
+  "confidence": null
+ },
+ {
+  "text": " declined",
+  "startMs": 15830,
+  "endMs": 16481,
+  "timestampMs": 16156,
+  "confidence": null
+ },
+ {
+  "text": " slowly",
+  "startMs": 16481,
+  "endMs": 16969,
+  "timestampMs": 16725,
+  "confidence": null
+ },
+ {
+  "text": " over",
+  "startMs": 16969,
+  "endMs": 17213,
+  "timestampMs": 17091,
+  "confidence": null
+ },
+ {
+  "text": " centuries,",
+  "startMs": 17213,
+  "endMs": 18127,
+  "timestampMs": 17670,
+  "confidence": null
+ },
+ {
+  "text": " through",
+  "startMs": 18127,
+  "endMs": 18656,
+  "timestampMs": 18392,
+  "confidence": null
+ },
+ {
+  "text": " fires,",
+  "startMs": 18656,
+  "endMs": 19337,
+  "timestampMs": 18997,
+  "confidence": null
+ },
+ {
+  "text": " wars",
+  "startMs": 19337,
+  "endMs": 19489,
+  "timestampMs": 19413,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 19489,
+  "endMs": 19713,
+  "timestampMs": 19601,
+  "confidence": null
+ },
+ {
+  "text": " lost",
+  "startMs": 19713,
+  "endMs": 20018,
+  "timestampMs": 19866,
+  "confidence": null
+ },
+ {
+  "text": " funding.",
+  "startMs": 20018,
+  "endMs": 20810,
+  "timestampMs": 20414,
+  "confidence": null
+ },
+ {
+  "text": " But",
+  "startMs": 21610,
+  "endMs": 21700,
+  "timestampMs": 21655,
+  "confidence": null
+ },
+ {
+  "text": " what",
+  "startMs": 21700,
+  "endMs": 22140,
+  "timestampMs": 21906,
+  "confidence": null
+ },
+ {
+  "text": " if",
+  "startMs": 22140,
+  "endMs": 22291,
+  "timestampMs": 22216,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 22291,
+  "endMs": 22435,
+  "timestampMs": 22363,
+  "confidence": null
+ },
+ {
+  "text": " *never*",
+  "startMs": 22435,
+  "endMs": 22919,
+  "timestampMs": 22677,
+  "confidence": null
+ },
+ {
+  "text": " declined?",
+  "startMs": 22919,
+  "endMs": 23599,
+  "timestampMs": 23259,
+  "confidence": null
+ },
+ {
+  "text": " Countless",
+  "startMs": 24399,
+  "endMs": 24859,
+  "timestampMs": 24629,
+  "confidence": null
+ },
+ {
+  "text": " lost",
+  "startMs": 24859,
+  "endMs": 25060,
+  "timestampMs": 24960,
+  "confidence": null
+ },
+ {
+  "text": " works",
+  "startMs": 25060,
+  "endMs": 25319,
+  "timestampMs": 25190,
+  "confidence": null
+ },
+ {
+  "text": " by",
+  "startMs": 25319,
+  "endMs": 25415,
+  "timestampMs": 25367,
+  "confidence": null
+ },
+ {
+  "text": " ancient",
+  "startMs": 25415,
+  "endMs": 25779,
+  "timestampMs": 25597,
+  "confidence": null
+ },
+ {
+  "text": " writers",
+  "startMs": 25779,
+  "endMs": 26181,
+  "timestampMs": 25980,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 26181,
+  "endMs": 26430,
+  "timestampMs": 26306,
+  "confidence": null
+ },
+ {
+  "text": " scientists",
+  "startMs": 26430,
+  "endMs": 27292,
+  "timestampMs": 26861,
+  "confidence": null
+ },
+ {
+  "text": " might",
+  "startMs": 27292,
+  "endMs": 27436,
+  "timestampMs": 27364,
+  "confidence": null
+ },
+ {
+  "text": " still",
+  "startMs": 27436,
+  "endMs": 28078,
+  "timestampMs": 27757,
+  "confidence": null
+ },
+ {
+  "text": " exist",
+  "startMs": 28078,
+  "endMs": 28940,
+  "timestampMs": 28509,
+  "confidence": null
+ },
+ {
+  "text": " today.",
+  "startMs": 28940,
+  "endMs": 29352,
+  "timestampMs": 29146,
+  "confidence": null
+ },
+ {
+  "text": " Ancient",
+  "startMs": 30152,
+  "endMs": 30644,
+  "timestampMs": 30398,
+  "confidence": null
+ },
+ {
+  "text": " ideas",
+  "startMs": 30644,
+  "endMs": 30996,
+  "timestampMs": 30820,
+  "confidence": null
+ },
+ {
+  "text": " in",
+  "startMs": 30996,
+  "endMs": 31136,
+  "timestampMs": 31066,
+  "confidence": null
+ },
+ {
+  "text": " astronomy,",
+  "startMs": 31136,
+  "endMs": 32041,
+  "timestampMs": 31589,
+  "confidence": null
+ },
+ {
+  "text": " math",
+  "startMs": 32041,
+  "endMs": 32161,
+  "timestampMs": 32101,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 32161,
+  "endMs": 32473,
+  "timestampMs": 32317,
+  "confidence": null
+ },
+ {
+  "text": " engineering",
+  "startMs": 32473,
+  "endMs": 33176,
+  "timestampMs": 32825,
+  "confidence": null
+ },
+ {
+  "text": " could",
+  "startMs": 33176,
+  "endMs": 33458,
+  "timestampMs": 33317,
+  "confidence": null
+ },
+ {
+  "text": " have",
+  "startMs": 33458,
+  "endMs": 33548,
+  "timestampMs": 33503,
+  "confidence": null
+ },
+ {
+  "text": " been",
+  "startMs": 33548,
+  "endMs": 33739,
+  "timestampMs": 33639,
+  "confidence": null
+ },
+ {
+  "text": " built",
+  "startMs": 33739,
+  "endMs": 34000,
+  "timestampMs": 33870,
+  "confidence": null
+ },
+ {
+  "text": " on,",
+  "startMs": 34000,
+  "endMs": 34744,
+  "timestampMs": 34372,
+  "confidence": null
+ },
+ {
+  "text": " instead",
+  "startMs": 34744,
+  "endMs": 35035,
+  "timestampMs": 34890,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 35035,
+  "endMs": 35226,
+  "timestampMs": 35131,
+  "confidence": null
+ },
+ {
+  "text": " rediscovered",
+  "startMs": 35226,
+  "endMs": 36131,
+  "timestampMs": 35679,
+  "confidence": null
+ },
+ {
+  "text": " centuries",
+  "startMs": 36131,
+  "endMs": 37035,
+  "timestampMs": 36583,
+  "confidence": null
+ },
+ {
+  "text": " later.",
+  "startMs": 37035,
+  "endMs": 37347,
+  "timestampMs": 37191,
+  "confidence": null
+ },
+ {
+  "text": " Some",
+  "startMs": 38147,
+  "endMs": 38393,
+  "timestampMs": 38270,
+  "confidence": null
+ },
+ {
+  "text": " people",
+  "startMs": 38393,
+  "endMs": 38753,
+  "timestampMs": 38573,
+  "confidence": null
+ },
+ {
+  "text": " imagine",
+  "startMs": 38753,
+  "endMs": 39175,
+  "timestampMs": 38964,
+  "confidence": null
+ },
+ {
+  "text": " science",
+  "startMs": 39175,
+  "endMs": 39596,
+  "timestampMs": 39386,
+  "confidence": null
+ },
+ {
+  "text": " getting",
+  "startMs": 39596,
+  "endMs": 40018,
+  "timestampMs": 39807,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 40018,
+  "endMs": 40108,
+  "timestampMs": 40063,
+  "confidence": null
+ },
+ {
+  "text": " head",
+  "startMs": 40108,
+  "endMs": 40388,
+  "timestampMs": 40244,
+  "confidence": null
+ },
+ {
+  "text": " start",
+  "startMs": 40388,
+  "endMs": 40717,
+  "timestampMs": 40553,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 40717,
+  "endMs": 40850,
+  "timestampMs": 40784,
+  "confidence": null
+ },
+ {
+  "text": " hundreds",
+  "startMs": 40850,
+  "endMs": 41385,
+  "timestampMs": 41118,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 41385,
+  "endMs": 41518,
+  "timestampMs": 41452,
+  "confidence": null
+ },
+ {
+  "text": " years,",
+  "startMs": 41518,
+  "endMs": 42330,
+  "timestampMs": 41924,
+  "confidence": null
+ },
+ {
+  "text": " though",
+  "startMs": 42330,
+  "endMs": 42420,
+  "timestampMs": 42375,
+  "confidence": null
+ },
+ {
+  "text": " nobody",
+  "startMs": 42420,
+  "endMs": 42814,
+  "timestampMs": 42614,
+  "confidence": null
+ },
+ {
+  "text": " can",
+  "startMs": 42814,
+  "endMs": 43019,
+  "timestampMs": 42917,
+  "confidence": null
+ },
+ {
+  "text": " know",
+  "startMs": 43019,
+  "endMs": 43276,
+  "timestampMs": 43148,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 43276,
+  "endMs": 43492,
+  "timestampMs": 43384,
+  "confidence": null
+ },
+ {
+  "text": " sure.",
+  "startMs": 43492,
+  "endMs": 43996,
+  "timestampMs": 43744,
+  "confidence": null
+ },
+ {
+  "text": " Today,",
+  "startMs": 44796,
+  "endMs": 44932,
+  "timestampMs": 44864,
+  "confidence": null
+ },
+ {
+  "text": " Alexandria",
+  "startMs": 44932,
+  "endMs": 45653,
+  "timestampMs": 45293,
+  "confidence": null
+ },
+ {
+  "text": " might",
+  "startMs": 45653,
+  "endMs": 46017,
+  "timestampMs": 45835,
+  "confidence": null
+ },
+ {
+  "text": " be",
+  "startMs": 46017,
+  "endMs": 46318,
+  "timestampMs": 46168,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 46318,
+  "endMs": 46408,
+  "timestampMs": 46363,
+  "confidence": null
+ },
+ {
+  "text": " world's",
+  "startMs": 46408,
+  "endMs": 46893,
+  "timestampMs": 46642,
+  "confidence": null
+ },
+ {
+  "text": " capital",
+  "startMs": 46893,
+  "endMs": 47430,
+  "timestampMs": 47162,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 47430,
+  "endMs": 47613,
+  "timestampMs": 47522,
+  "confidence": null
+ },
+ {
+  "text": " knowledge.",
+  "startMs": 47613,
+  "endMs": 48433,
+  "timestampMs": 48023,
+  "confidence": null
+ },
+ {
+  "text": " What",
+  "startMs": 49233,
+  "endMs": 49493,
+  "timestampMs": 49363,
+  "confidence": null
+ },
+ {
+  "text": " lost",
+  "startMs": 49493,
+  "endMs": 49703,
+  "timestampMs": 49598,
+  "confidence": null
+ },
+ {
+  "text": " knowledge",
+  "startMs": 49703,
+  "endMs": 50232,
+  "timestampMs": 49968,
+  "confidence": null
+ },
+ {
+  "text": " would",
+  "startMs": 50232,
+  "endMs": 50526,
+  "timestampMs": 50379,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 50526,
+  "endMs": 50702,
+  "timestampMs": 50614,
+  "confidence": null
+ },
+ {
+  "text": " want",
+  "startMs": 50702,
+  "endMs": 51172,
+  "timestampMs": 50937,
+  "confidence": null
+ },
+ {
+  "text": " back?",
+  "startMs": 51172,
+  "endMs": 51382,
+  "timestampMs": 51277,
+  "confidence": null
+ },
+ {
+  "text": " Comment",
+  "startMs": 51902,
+  "endMs": 52506,
+  "timestampMs": 52204,
+  "confidence": null
+ },
+ {
+  "text": " below.",
+  "startMs": 52506,
+  "endMs": 52943,
+  "timestampMs": 52725,
+  "confidence": null
+ }
+]

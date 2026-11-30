@@ -197,6 +197,9 @@ export const SceneShot: React.FC<{ scene: ResolvedScene; captions: Caption[]; wh
             }
             anim = { pose: cur.pose, prevPose: prev?.pose, mix: prev ? Math.min(1, (tNow - cur.at) / 0.3) : 1, t: tNow - cur.at, walkT, species: d.species, seed: d.seed ?? `cr-${scene.index}-${i}` };
           } else if (d.species) anim = { species: d.species, seed: d.seed ?? `cr-${scene.index}-${i}` };
+          const remain = d.fade ? interpolate(frame, [(d.fade.from ?? 0) * fps, (d.fade.to ?? dur / fps) * fps], [1, d.fade.remain ?? 0.15], clamp) : undefined;
+          if (remain !== undefined) anim = { ...anim, remain };
+          if (d.glow !== undefined) anim = { ...anim, glow: d.glow };
           const shutters = d.closeAt !== undefined ? interpolate(frame, [d.closeAt * fps, d.closeAt * fps + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) }) : undefined;
           const item = <Item position={gone > 0 ? [0, 0, 0] : at} rotation={((d.rotation ?? 0) * Math.PI) / 180} scale={d.scale} text={d.text} style={d.style} color={d.color} height={d.height} w={d.w} d={d.d} h={d.h} shutters={shutters} {...anim} />;
           if (vf < 0) return <group key={`dr${i}`}>{item}</group>;
